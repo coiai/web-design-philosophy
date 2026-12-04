@@ -75,15 +75,18 @@ html {
 .page > .wide { grid-column: wide; }
 .page > .full { grid-column: full; }
 
-/* Wide screens: a side column appears; the content column keeps its width */
+/* Wide screens: a side column appears; the content column keeps its width.
+   The type area (field) has asymmetric margins 1 : 2 up to a limit; beyond it, the field is centered. */
 @media (width >= 64em) {
   .page {
     grid-template-columns:
-      [full-start] minmax(var(--margin), 1fr)
+      [full-start] 1fr
+      [field-start] minmax(var(--margin), calc(var(--space-8) * 2))
       [content-start wide-start] var(--measure)
-      [content-end side-start] minmax(12em, 18em)
-      [side-end wide-end] minmax(var(--margin), 2fr) [full-end];
-    column-gap: var(--space-4);
+      [content-end] var(--space-4)
+      [side-start] minmax(12em, 18em)
+      [side-end wide-end] minmax(var(--margin), calc(var(--space-8) * 4))
+      [field-end] 1fr [full-end];
   }
   .page > .side { grid-column: side; }
 }
@@ -105,8 +108,8 @@ small, .caption, .meta { font-size: var(--text-sm); color: var(--color-fg-muted)
 .masthead nav { margin-block-start: var(--space-4); }
 @media (width >= 64em) {
   .masthead { display: grid; grid-template-columns: subgrid; align-content: start; }
-  .masthead > * { grid-column: 1; }
-  .masthead > nav { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .masthead > * { grid-column: content; }
+  .masthead > nav { grid-column: side; grid-row: 1 / span 3; margin: 0; }
 }
 
 /* Navigation is recognizable by its place; no underline until hover */
@@ -130,8 +133,8 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 /* Wide screens: a wide figure keeps the image in the content column and the caption beside it */
 @media (width >= 64em) {
   figure.wide { display: grid; grid-template-columns: subgrid; align-items: end; }
-  figure.wide > :not(figcaption) { grid-column: 1; }
-  figure.wide > figcaption { grid-column: 2; margin: 0; }
+  figure.wide > :not(figcaption) { grid-column: content; }
+  figure.wide > figcaption { grid-column: side; margin: 0; }
 }
 
 /* Interaction states */

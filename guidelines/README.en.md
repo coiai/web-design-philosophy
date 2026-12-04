@@ -79,6 +79,7 @@ The base unit `--u` is **half the body line height** (`0.5rlh`). All spacing is 
 - Columns are named CSS Grid lines (`full` / `content` / `side`).
 - The text column is at most `40ic`. Side margins are at least `clamp(--space-2, 5vw, --space-8)`.
 - Leftover width is split **1 on the left : 2 on the right**. The text column sits left of center, and the open space on the right holds the side column and captions.
+- These margins have a limit (left: 2 × `--space-8`, right: 4 ×). On screens wider than the **type area** (text column, side column and their margins), the type area is centered. The asymmetry is kept inside the type area; across the whole screen, it is balanced.
 - There is one breakpoint: **the width where a notes column fits beside 40 characters of body text** (`64em`). Above it, the side column (`.side`) appears. Below it, notes sit in the flow of the text.
 - The text column plus the side column is `.wide`; the full viewport width is `.full`.
 - Breakpoints are never named after devices (phone, tablet).
