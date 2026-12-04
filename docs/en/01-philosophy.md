@@ -9,6 +9,21 @@ A print designer settled every relationship within a single page. On the web, th
 - The rhythm of white space
 - The relationship between one color and another
 
+## Design differently for different roles
+
+A book has a cover and a body. The cover catches the eye in the moment before the book is picked up, and raises expectations of what is inside. The body is read over time. Within one book the two roles are entirely different, and print designers have always set them in different ways. A poster, like a cover, has to reach the eye at a glance, from a distance.
+
+A website has the same two roles. A top page or a service page is a cover or a poster: it moves people and lets them choose where to go. Blogs, investor relations and documents are the body: they are read in order, and precisely.
+
+Different roles call for different designs. Apply the rules for reading (a 40-character column, modest differences in size, a side column for notes) to a top page, and it is too quiet to reach anyone. Apply the rules of a poster (large type, bold composition) to an article, and the flow of reading breaks. One set of rules for every page is not consistency; it is mistaking one role for another.
+
+So the design is divided. What differs is the contrast in type size and the composition. The foundation is not divided: color roles, minimum contrast ratios, the spacing unit, corners and motion are the same on both. Because the foundation is shared, the cover and the body read as one book.
+
+"What we design is the flow of reading" is a statement about the body.
+
+- **Body (reading mode):** design the flow of reading.
+- **Cover (viewing mode):** design an impression that reaches at a glance, and the way in to what comes next. Keeping the promise that the page can be read and used, leave room for the maker's expression.
+
 ## Distance from existing guidelines
 
 Apple's HIG helps unify the look and behavior of components. But it is a set of answers to "how to show it", not a philosophy of "why this relationship". Adopting it wholesale only makes a site look like every other site. We use it as a reference for how components behave, and build the philosophy ourselves.

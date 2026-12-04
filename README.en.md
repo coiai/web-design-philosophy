@@ -6,6 +6,8 @@ A philosophy, principles and specification for web design in the age of the disp
 
 > **A printed page can be seen whole at once. A web page is read over time, scrolling downward. So what we design is not the screen, but the flow of reading.**
 
+But the pages of a site have different roles. Pages meant to be read, such as blogs and investor relations, are like the body of a book; a top page or a service page is like its cover, or a poster. Different roles call for different designs, so type and composition are designed separately on a shared foundation ([01 Philosophy](docs/en/01-philosophy.md#design-differently-for-different-roles)).
+
 ## Sources
 
 | Area | Source |
