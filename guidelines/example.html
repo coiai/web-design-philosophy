@@ -10,6 +10,9 @@
   .demo { margin-block-start: var(--space-4); }
   .label { display: block; font-size: var(--text-sm); color: var(--color-fg-muted); }
 
+  /* Demo boxes follow the same corner rule */
+  .compare > div, .strip, .albers, .swatches > div > span:first-child { border-radius: var(--radius); corner-shape: var(--corner); overflow: hidden; }
+
   /* Influences */
   .sources { display: grid; gap: var(--space-3); margin-block-start: var(--space-4); }
   .sources dt { font-weight: 700; }

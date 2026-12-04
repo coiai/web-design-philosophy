@@ -211,7 +211,10 @@ Lightness differences survive every type of color vision; hue differences do not
 - Respond to an action within 0.1 seconds. If that is not possible, show loading.
 - **Every motion has easing.** `transition` and `animation` use `--ease`, never `linear`. Nothing in nature starts or stops abruptly; we follow nature (see [Philosophy](../docs/en/01-philosophy.md#follow-nature)).
 - Motion is based on 200ms and stops under `prefers-reduced-motion`.
-- No rounded corners (`border-radius: 0`). Shapes follow the straight lines of the grid.
+- **Corners are rounded.** The radius is 12px (`--radius: 0.75rem`).
+- **The shape is a squircle (superellipse).** Written as `corner-shape: squircle`. A circular arc changes curvature abruptly where it meets the straight edge; curves in nature change curvature continuously ([Philosophy: Follow nature](../docs/en/01-philosophy.md#follow-nature)).
+- Nested corners: inner radius = outer radius − padding (0 if negative).
+- Browsers without `corner-shape` show a circular arc of the same radius.
 
 ## 10. Checklist
 

@@ -38,6 +38,11 @@
   --color-focus: light-dark(oklch(50% 0.2 255), oklch(75% 0.14 255));
   --color-plate: light-dark(oklch(94% 0 0), oklch(20% 0 0));
 
+  /* Corners: squircle (superellipse) for continuous curvature, like curves in nature.
+     Browsers without corner-shape fall back to a circular arc of the same radius. */
+  --radius: 0.75rem; /* 12px */
+  --corner: squircle;
+
   /* Motion: every transition and animation uses --ease; never linear */
   --duration: 200ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
@@ -139,6 +144,12 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
   figure.wide > figcaption { grid-column: side; margin: 0; }
 }
 
+/* Every corner is rounded. Nested: inner radius = outer radius - padding (0 if negative). */
+button, input, textarea, select, .plate, figure img, figure svg, .frame {
+  border-radius: var(--radius);
+  corner-shape: var(--corner);
+}
+
 /* Interaction states */
 a { color: var(--color-accent); text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -151,7 +162,6 @@ button {
   color: var(--color-bg);
   background: var(--color-fg);
   border: 1px solid var(--color-fg);
-  border-radius: 0;
   cursor: pointer;
   transition: background var(--duration) var(--ease);
 }
