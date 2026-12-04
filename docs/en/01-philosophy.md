@@ -13,7 +13,7 @@ A print designer settled every relationship within a single page. On the web, th
 
 Apple's HIG helps unify the look and behavior of components. But it is a set of answers to "how to show it", not a philosophy of "why this relationship". Adopting it wholesale only makes a site look like every other site. We use it as a reference for how components behave, and build the philosophy from our own influences.
 
-Running through all of it is Rams' "Less, but better": once the relationships are precise, remove what can be removed instead of adding.
+Running through all of it is an attitude of removing rather than adding: once the relationships are precise, remove what can be removed. This attitude is influenced by Dieter Rams.
 
 ## Conditions of the web
 

@@ -100,7 +100,7 @@ White space is not what is left over; it is part of the composition. Ruder held 
 - **More space before a heading than after it.** A heading belongs to what follows. Equal space on both sides leaves it floating, belonging to neither.
 - **No symmetry.** A centered composition looks static. The text column sits to the left, and the open space on the right gives the page a direction.
 - **Pause at the start.** A page begins with `--space-8` of space and a heavy rule, a pause before reading.
-- **Never add elements to fill space.** An empty side column can stay empty (Rams: as little design as possible).
+- **Never add elements to fill space.** An empty side column can stay empty.
 - **Separate with space.** Rules are used only to mark where a column begins: the top of the page, the frame of a figure.
 
 ## 6. Images
@@ -170,6 +170,27 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 - After changing a color, run `python3 guidelines/check-contrast.py` to confirm both modes meet the targets.
 - Never carry meaning by color alone. Errors get text, and a symbol where needed.
 
+### Contrast
+
+Color relationships are kept by numbers, not by eye. As Albers showed, a color changes with its neighbors. So minimums are set not only against the background but for **every pair of colors that actually touch**, as a difference in lightness (the WCAG contrast ratio).
+
+Lightness differences survive every type of color vision; hue differences do not. Holding contrast ratios as numbers is also how we guarantee that people with color vision deficiencies can read.
+
+| Pair (foreground / background) | Minimum | Where | Basis |
+| --- | --- | --- | --- |
+| Body text / background | 7:1 | Body text | WCAG 1.4.6 (AAA) |
+| Secondary / background | 4.5:1 | Secondary text, captions, disabled labels | WCAG 1.4.3 (AA) |
+| Accent / background | 4.5:1 | Links | WCAG 1.4.3 |
+| Danger / background | 4.5:1 | Error text | WCAG 1.4.3 |
+| Background / body text | 7:1 | Button labels | WCAG 1.4.6 |
+| Background / accent | 4.5:1 | Button labels on hover | WCAG 1.4.3 |
+| Border / background | 3:1 | Input borders, rules | WCAG 1.4.11 |
+| Focus / background | 3:1 | Focus ring | WCAG 1.4.11 |
+
+- These ratios hold for typical color vision and for simulated protan, deutan and tritan vision. `check-contrast.py` simulates the three with the method of Machado et al. (2009) and checks every pair.
+- Never distinguish by hue alone. Links differ from body text by only about 2:1 in lightness, so links always keep their underline. Errors are shown with a symbol and words as well as color.
+- When you create a new pair (such as text on a colored area), add it to this table and to `PAIRS` in `check-contrast.py`.
+
 ## 9. Interaction and states
 
 | State | Treatment |
@@ -189,7 +210,7 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 
 ## 10. Lightness
 
-Rams' "environmentally friendly" and "as little design as possible", kept through transfer size and the number of elements.
+Lightness is care for people and for the environment: reduce transfer size and the number of elements (see [Attitude](../docs/en/02-principles.md#attitude)).
 
 - No web fonts by default. If one is used, subset it to the characters needed.
 - Export images at their displayed size, as AVIF or WebP, with `loading="lazy"`.

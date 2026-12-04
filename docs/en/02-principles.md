@@ -18,6 +18,7 @@
 
 - Itten's seven contrasts (hue, light-dark, cold-warm, complementary, simultaneous, saturation, extension) are the categories for choosing color.
 - From Albers' observation that a color changes with its neighbors: a color is never decided alone, but by **the background it sits on and the colors next to it**.
+- Those relationships are kept **by numbers**, not by eye. Every pair of colors that actually touch has a minimum contrast ratio. Lightness differences survive every type of color vision, so this is also how we guarantee that people with color vision deficiencies can read. Never distinguish by hue alone.
 - Paper reflects light; a display emits it, and its brightness is set by the device and the person using it. So a site does not narrow its own range of light: backgrounds are pure white and pure black.
 - Displays have conditions paper does not: brightness, gamut, dark mode, user settings. So colors are defined by **role**, not by fixed values, and checked in each environment.
 
@@ -27,19 +28,14 @@
 - Every action gets an immediate response (feedback).
 - On long pages, provide cues for "where am I" and "is there more".
 
-## Attitude (Rams, "Ten principles for good design")
+## Attitude
 
-Rams wrote his principles for products, but they hold on the web. The other influences say how to compose; Rams gives the standard for what to keep and what not to add.
+Remove rather than add. The other sections decide how to compose; this one decides what to keep and what not to add. It is influenced by Dieter Rams' "Ten principles for good design".
 
-| Principle | On the web |
-| --- | --- |
-| Innovative | Use new technology (new CSS units and features) when it improves expression, never for novelty itself |
-| Useful | Nothing that gets in the way of reading, finding or acting |
-| Aesthetic | Beauty comes only from careful work: from precise relationships, not decoration |
-| Understandable | The structure is visible. It can be used without explanation |
-| Unobtrusive | The content and the person using it come first. Design steps back as a tool |
-| Honest | Never make things seem more than they are. No manipulation or dark patterns |
-| Long-lasting | Do not chase trends. Relationships of grid and type do not age |
-| Thorough down to the last detail | Not one space without a reason |
-| Environmentally friendly | Reduce transfer and processing: heavy images, unneeded scripts, web font downloads |
-| As little design as possible | Less, but better. Before adding an element, ask whether one can be removed |
+- No element that does not serve reading, finding or acting.
+- Beauty comes from precise relationships, not decoration. Not one space without a reason.
+- The structure is visible and needs no explanation.
+- Design steps back as a tool; the content and the person using it come first.
+- Never make things seem more than they are. No manipulation or dark patterns.
+- Do not chase trends. Use new technology only when it improves expression.
+- Reduce transfer and processing. Lightness is care for people and for the environment.
