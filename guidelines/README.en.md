@@ -209,7 +209,7 @@ Lightness differences survive every type of color vision; hue differences do not
 
 - Touch targets are at least 44px in each direction.
 - Respond to an action within 0.1 seconds. If that is not possible, show loading.
-- **Every motion has easing.** `transition` and `animation` use `--ease`, never `linear`. Real objects do not start or stop abruptly.
+- **Every motion has easing.** `transition` and `animation` use `--ease`, never `linear`. Nothing in nature starts or stops abruptly; we follow nature (see [Philosophy](../docs/en/01-philosophy.md#follow-nature)).
 - Motion is based on 200ms and stops under `prefers-reduced-motion`.
 - No rounded corners (`border-radius: 0`). Shapes follow the straight lines of the grid.
 

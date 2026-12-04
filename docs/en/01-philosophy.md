@@ -15,6 +15,14 @@ Apple's HIG helps unify the look and behavior of components. But it is a set of 
 
 Running through all of it is an attitude of removing rather than adding: once the relationships are precise, remove what can be removed. (Rams)
 
+## Follow nature
+
+Nature is the finest creation. Design follows nature as closely as it can.
+
+Things in nature do not start or stop abruptly. They have weight; they accelerate and decelerate. Motion on screen behaves the same way. Motion has easing because it follows the motion of nature.
+
+Things on a screen have no weight and no inertia. That is exactly why the behavior of nature has to be given to them by design.
+
 ## Conditions of the web
 
 - Screen sizes are not equal
