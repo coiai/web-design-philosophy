@@ -45,4 +45,4 @@
 
 ## ライセンス
 
-[CC BY 4.0](LICENSE)
+[CC BY 4.0](LICENSE)。ただし `guidelines/images/photos/` の写真は、それぞれのライセンスに従う（[CREDITS](guidelines/images/photos/CREDITS.md)）。

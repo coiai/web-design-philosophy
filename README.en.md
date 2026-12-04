@@ -45,4 +45,4 @@ Concrete values and rules are in the [design guidelines](guidelines/README.en.md
 
 ## License
 
-[CC BY 4.0](LICENSE)
+[CC BY 4.0](LICENSE), except the photographs in `guidelines/images/photos/`, which follow their own licenses ([CREDITS](guidelines/images/photos/CREDITS.md)).
