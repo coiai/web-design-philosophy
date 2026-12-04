@@ -176,10 +176,12 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .view h1, .view h2 { line-height: var(--leading-display); letter-spacing: 0; }
 .view h1 { font-size: var(--display-lg); }
 .view h2 { font-size: var(--display-sm); margin-block-start: 0; }
+/* Few sizes (Vignelli 2010): below the section heading, everything is body size; weight carries the hierarchy */
+.view h3 { font-size: var(--text-base); }
 /* The cover: the first screen, composed freely; by default a large heading near the bottom of the screen */
 /* With the site header above it, the cover fills the rest of the first screen */
 .cover { min-block-size: 60svh; display: grid; align-content: end; }
-.view > nav + .cover { margin-block-start: 0; }
+.view > nav + .cover { margin-block-start: var(--space-4); }
 .view h2 + *, .view h3 + * { margin-block-start: var(--space-2); }
 .view p { max-inline-size: var(--measure); }
 .view figure { margin-inline: 0; margin-block-end: 0; }
