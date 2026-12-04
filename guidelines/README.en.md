@@ -160,7 +160,7 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 | `--color-bg` background | `oklch(100% 0 0)` (pure white) | `oklch(0% 0 0)` (pure black) | — |
 | `--color-fg` body text | `oklch(22% 0 0)` | `oklch(93% 0 0)` | at least 7:1 |
 | `--color-fg-muted` secondary | `oklch(45% 0 0)` | `oklch(72% 0 0)` | at least 4.5:1 |
-| `--color-accent` emphasis, links | `oklch(52% 0.2 28)` | `oklch(70% 0.17 28)` | at least 4.5:1 |
+| `--color-accent` emphasis, links | `oklch(52% 0.2 260)` | `oklch(65% 0.18 260)` | at least 4.5:1 |
 | `--color-danger` errors | `oklch(52% 0.1 25)` | `oklch(72% 0.14 25)` | at least 4.5:1 |
 | `--color-caution` caution | `oklch(52% 0.1 75)` | `oklch(72% 0.14 75)` | at least 4.5:1 |
 | `--color-success` success | `oklch(52% 0.1 150)` | `oklch(72% 0.14 150)` | at least 4.5:1 |
@@ -177,6 +177,7 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 - **Status colors (error, caution, success, focus) share lightness and chroma; only the hue differs.** Light: lightness 52%, chroma 0.1. Dark: lightness 72%, chroma 0.14. None reads louder than the others, and they sit together in harmony.
 - The chroma is the largest value at which all four hues stay inside the display gamut (sRGB) at that lightness. In light mode the yellowish caution hue sets the limit; in dark mode the blue focus hue does.
 - Status colors are less saturated than the accent. Only the accent is vivid.
+- The accent is blue. Red overlaps the error hue and would make emphasis read as a warning. In dark mode its lightness drops to 65% so it keeps a chroma of 0.18, more vivid than the status colors (0.14).
 - Status colors have the same lightness, so some people cannot tell them apart. A status is always shown with a symbol (× ! ✓) and words.
 - No shadows or gradients that exist only as decoration.
 

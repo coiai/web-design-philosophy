@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="1200" height="800">
   <style>
     /* Diagrams use the role colors of tokens.css, so they follow light and dark mode */
-    .bg{fill:#ffffff}.rhythm{stroke:#e6e6e6}.col{fill:#ececec}.line{stroke:#3a3a3a}.ink{fill:#222}.text{fill:#7a7a7a}.block{fill:#c8c8c8}.accent{fill:#b4231c}.label{fill:#555}
+    .bg{fill:#ffffff}.rhythm{stroke:#e6e6e6}.col{fill:#ececec}.line{stroke:#3a3a3a}.ink{fill:#222}.text{fill:#7a7a7a}.block{fill:#c8c8c8}.accent{fill:#105fd9}.label{fill:#555}
     @media (prefers-color-scheme: dark){
-      .bg{fill:#000000}.rhythm{stroke:#262626}.col{fill:#333333}.line{stroke:#999999}.ink{fill:#ededed}.text{fill:#8c8c8c}.block{fill:#484848}.accent{fill:#e0574a}.label{fill:#a6a6a6}
+      .bg{fill:#000000}.rhythm{stroke:#262626}.col{fill:#333333}.line{stroke:#999999}.ink{fill:#ededed}.text{fill:#8c8c8c}.block{fill:#484848}.accent{fill:#488bfb}.label{fill:#a6a6a6}
     }
   </style>
   <rect width="600" height="400" class="bg"/>
