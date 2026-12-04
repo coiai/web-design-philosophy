@@ -16,6 +16,8 @@ But the pages of a site have different roles. Pages meant to be read, such as bl
 | Color | Itten, J. (1961). *Kunst der Farbe*. Otto Maier. (English: *The Art of Color*) |
 | Color | Albers, J. (1963). *Interaction of Color*. Yale University Press. |
 | Function | Norman, D. A. (2013). *The Design of Everyday Things* (Revised and expanded ed.). Basic Books. |
+| Cover | Rand, P. (1965). "Design and the Play Instinct". *Education of Vision*. (Full text read at [paulrand.design](https://paulrand.design/writing/articles/1965-design-and-the-play-instinct.html)) |
+| Cover | Vignelli, M. (2010). *The Vignelli Canon*. Lars Müller Publishers. (Read in the [RIT Vignelli Center PDF](https://www.rit.edu/vignellicenter/sites/rit.edu.vignellicenter/files/documents/The%20Vignelli%20Canon.pdf); cited by section name, as the PDF is laid out in spreads) |
 | Attitude | Rams, D. "Ten principles for good design". [Vitsoe](https://www.vitsoe.com/gb/about/good-design) |
 
 In the text, sources are cited as (author year). Thinking from the print era is treated not as fixed "answers" for a fixed page, but as ways of handling relationships. Existing guidelines such as Apple's HIG are only a reference for how components behave.

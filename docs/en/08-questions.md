@@ -6,5 +6,7 @@
 - Was this color decided by its relationship to its neighbors? (Albers 1963)
 - Does what can be pressed look pressable? Does every action get a response? (Norman 2013)
 - Can the reader tell where they are, and whether there is more?
+- Does the cover's freedom rest on what the rules hold? (Rand 1965)
+- Is it shouting with size? Does white space create silence? (Vignelli 2010)
 - Would it still work if this were removed? (Rams)
 - Does it make anything seem more than it is, or steer the reader? (Rams)

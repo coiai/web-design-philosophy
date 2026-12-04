@@ -16,6 +16,8 @@
 | 色彩 | Itten, J. (1961). *Kunst der Farbe*. Otto Maier.（英訳 *The Art of Color*） |
 | 色彩 | Albers, J. (1963). *Interaction of Color*. Yale University Press. |
 | 機能 | Norman, D. A. (2013). *The Design of Everyday Things* (Revised and expanded ed.). Basic Books.（邦訳『誰のためのデザイン？ 増補・改訂版』新曜社、2015） |
+| 表紙 | Rand, P. (1965). "Design and the Play Instinct". *Education of Vision*.（全文を [paulrand.design](https://paulrand.design/writing/articles/1965-design-and-the-play-instinct.html) で確認） |
+| 表紙 | Vignelli, M. (2010). *The Vignelli Canon*. Lars Müller Publishers.（[RIT Vignelli Center の PDF](https://www.rit.edu/vignellicenter/sites/rit.edu.vignellicenter/files/documents/The%20Vignelli%20Canon.pdf) で確認。見開きの PDF のため、ページではなく節の名前で示す） |
 | 姿勢 | Rams, D. "Ten principles for good design". [Vitsoe](https://www.vitsoe.com/gb/about/good-design) |
 
 文中では（著者 年）の形で示す。紙の時代の考え方は、固定された紙面を前提にした「答え」ではなく、関係を扱う「考え方」として扱う。Apple HIG のような既存ガイドラインは部品の使い勝手の参考にとどめる。

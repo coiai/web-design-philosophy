@@ -28,7 +28,7 @@ Some pages are **read** from top to bottom; others are **looked at** to choose w
 
 ### [View] Room for expression
 
-A cover or a poster moves people before it asks them to read. In viewing mode, what the rules hold is separated from what is left to the maker.
+A cover or a poster moves people before it asks them to read. In viewing mode, what the rules hold is separated from what is left to the maker. Rules exist not to bind expression but to make play possible (Rand 1965).
 
 | Held by the rules | Left to the maker |
 | --- | --- |
@@ -69,7 +69,8 @@ A cover or a poster moves people before it asks them to read. In viewing mode, w
 | Supporting steps | sm to xl from reading mode | Body text and the text around it are the same as in reading mode |
 | Display line height | 1.15 | Large type looks loose unless its lines are set close |
 
-- **Widen the difference between roles.** A large gap between headings and body shows at a glance where to look. Do not add middle sizes.
+- **Widen the difference between roles.** A large gap between headings and body shows at a glance where to look. Put proper white space between a very large headline and small body text (Vignelli 2010). Do not add middle sizes.
+- **Do not shout with size.** One large headline per screen. White space creates silence, and silence draws the eye (Vignelli 2010).
 - **Only display headings change with the viewport width.** As poster type is sized by the sheet, headings are sized by the screen. Both ends of the range are multiples of 4px, with continuous change between them (`clamp()`).
 - Body text and the text around it do not change with viewport width, even in viewing mode.
 ## 2. Line length

@@ -30,6 +30,16 @@
 - Every action gets an immediate response (feedback).
 - On long pages, provide cues for "where am I" and "is there more".
 
+## Cover (viewing mode)
+
+Principles for pages that act as a book's cover or a poster, such as top pages and service pages.
+
+- **Play within rules.** When "undue emphasis is placed on freedom and self expression", the result tends to be "a meaningless solution"; "a problem with defined limits" calls up the instinct of play and yields "a meaningful and novel solution" (Rand 1965). On a cover, decide first what is held (contrast, body size and measure, ease of use), then compose freely inside it.
+- **The grid is a tool for play.** Once the grid is set, the designer "is free to play to his heart's content" with pictures, type, scale and contrast; and the grid "may, when and if necessary, be abandoned" (Rand 1965). What may be abandoned is a rule of composition, never the promise that the page can be read and used.
+- **Strength through contrast of scale.** "Difference of scale within the same page can give a very strong impact" (Vignelli 2010, "Visual Power"). Set a very large headline against much smaller body text, "with proper white space in between" (Vignelli 2010, "Contrasting Type Sizes").
+- **Do not shout with size.** Vignelli calls raising the size and weight of type to make a message louder "intellectual vulgarity". "In a world where everybody screams, silence is noticeable. White space provides the silence" (Vignelli 2010, "Contrasting Type Sizes"). Keep the number of sizes small, and use a large headline together with white space.
+- **Choose the scale.** "Scale is the most appropriate size of an object in its natural context", and it can be "purposely out of scale" for a particular expression (Vignelli 2010, "Scale"). The size of a cover headline is chosen within its context, the screen.
+
 ## Attitude
 
 Remove rather than add. The other sections decide how to compose; this one decides what to keep and what not to add. Source: Rams, "Ten principles for good design" (Vitsoe).
