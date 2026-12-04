@@ -73,6 +73,7 @@ A cover or a poster moves people before it asks them to read. In viewing mode, w
 - **Do not shout with size.** One large headline per screen. White space creates silence, and silence draws the eye (Vignelli 2010).
 - **Only display headings change with the viewport width.** As poster type is sized by the sheet, headings are sized by the screen. Both ends of the range are multiples of 4px, with continuous change between them (`clamp()`).
 - Body text and the text around it do not change with viewport width, even in viewing mode.
+- **Break short text at phrases.** Paragraphs in viewing mode are short, so every line break shows. Never break inside a word, and never leave a single character on the last line (`word-break: auto-phrase`, `text-wrap: pretty`).
 ## 2. Line length
 
 | Item | Value |

@@ -183,7 +183,7 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .cover { min-block-size: 60svh; display: grid; align-content: end; }
 .view > nav + .cover { margin-block-start: var(--space-4); }
 .view h2 + *, .view h3 + * { margin-block-start: var(--space-2); }
-.view p { max-inline-size: var(--measure); }
+.view p { max-inline-size: var(--measure); text-wrap: pretty; word-break: auto-phrase; }  /* break at phrases, no one-character last line */
 .view figure { margin-inline: 0; margin-block-end: 0; }
 /* A full-bleed image meets the screen's own edges, so it has no corners of its own */
 .view .full img { border-radius: 0; }
