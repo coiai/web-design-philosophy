@@ -5,8 +5,9 @@
 - A grid is a tool for order, not a visual template (Müller-Brockmann 1981). On the web, the number and position of columns are not fixed; they are held as **ratios and relationships**.
 - Rather than treating the whole page as one composition, make sure that whatever part is visible at any point while scrolling works as a composition on its own.
 - The first job of type is to convey information. Readability comes before visual preference.
-- White space is designed as part of the composition, not left over. Avoid symmetry; let space give the page a direction.
-- Images follow the columns. When an image's shape does not match the column, a gray field or a frame keeps the column visible.
+- White space is designed as part of the composition, not left over. In reading, avoid symmetry; let space give the page a direction.
+- Images follow the columns. Images that can be cropped are cropped to the column's shape; only those that cannot be cropped sit on a gray field or in a frame to show the column.
+- Some pages are read from top to bottom; others are looked at to choose where to go. On one foundation, only the rules of composition differ ([Guidelines §0](../../guidelines/README.en.md#0-two-modes)).
 
 ## Legibility
 

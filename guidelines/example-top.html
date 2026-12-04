@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本：見るモード（トップページ）</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Demo only: the site header. Everything else comes from tokens.css. */
+  .site { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+  .site b { font-size: var(--text-md); }
+  .site ul { display: flex; flex-wrap: wrap; gap: var(--space-3); list-style: none; padding: 0; margin: 0; }
+  .site a { color: var(--color-fg); text-decoration: none; }
+  .site a:hover { text-decoration: underline; }
+  .logos li { font-size: var(--text-md); font-weight: 700; letter-spacing: 0.04em; }
+  footer { color: var(--color-fg-muted); font-size: var(--text-sm); }
+</style>
+</head>
+<body>
+<main class="view">
+  <nav class="site" aria-label="サイト">
+    <b>ミナモ設計</b>
+    <ul>
+      <li><a href="#services">事業</a></li>
+      <li><a href="#numbers">実績</a></li>
+      <li><a href="#contact">相談する</a></li>
+    </ul>
+  </nav>
+
+  <!-- 導入 -->
+  <section>
+    <h1>業務に合わせて、<br>道具をつくる。</h1>
+    <p class="lead">ミナモ設計は、会社の仕事の流れを読み解き、それに合う業務システムを設計して作る、架空の会社です。</p>
+  </section>
+
+  <!-- 画像：写真は切り抜いて、画面の全幅に置く -->
+  <figure class="full">
+    <img class="ratio-16-9" src="images/squares.svg" width="800" height="800" alt="入れ子になった四つの正方形を、横長に切り抜いた画像。">
+  </figure>
+
+  <!-- 一覧 -->
+  <section id="services">
+    <h2>事業</h2>
+    <ul class="cards">
+      <li>
+        <img class="ratio-3-2" src="images/circles.svg" width="1200" height="800" alt="同心円の画像。">
+        <h3>業務システム</h3>
+        <p>受注から請求まで、会社ごとの流れに合わせて作ります。</p>
+      </li>
+      <li>
+        <img class="ratio-3-2" src="images/bands.svg" width="600" height="900" alt="四つの色の帯を、横長に切り抜いた画像。">
+        <h3>設計の相談</h3>
+        <p>作る前に、何を作らないかを一緒に決めます。</p>
+      </li>
+      <li>
+        <img class="ratio-3-2" src="images/squares.svg" width="800" height="800" alt="入れ子になった正方形を、横長に切り抜いた画像。">
+        <h3>運用と改善</h3>
+        <p>使われ方を見ながら、少しずつ直していきます。</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 数値 -->
+  <section id="numbers">
+    <h2>実績</h2>
+    <dl class="figures">
+      <div><dt>作ったシステム</dt><dd>48</dd></div>
+      <div><dt>平均の運用年数</dt><dd>6.5年</dd></div>
+      <div><dt>継続の割合</dt><dd>92%</dd></div>
+    </dl>
+  </section>
+
+  <!-- ロゴ -->
+  <section>
+    <h2>取引先</h2>
+    <ul class="logos" aria-label="取引先（架空）">
+      <li>KAWASE</li>
+      <li>Hoshino Labs</li>
+      <li>ORIBE</li>
+      <li>tsumugi</li>
+      <li>Nagi &amp; Co.</li>
+    </ul>
+  </section>
+
+  <!-- 行動への誘導 -->
+  <section id="contact">
+    <h2>相談する</h2>
+    <p>まだ何を作るか決まっていなくても大丈夫です。今の仕事の流れを聞かせてください。</p>
+    <div class="actions"><button type="button">相談を申し込む</button></div>
+  </section>
+
+  <footer>© ミナモ設計（架空の会社）。この見本は <a href="README.md">ガイドライン</a> の見るモードを示す。</footer>
+</main>
+</body>
+</html>

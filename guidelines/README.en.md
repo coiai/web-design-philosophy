@@ -2,9 +2,27 @@
 
 [日本語](README.md) | English
 
-The [philosophy and principles](../README.en.md) turned into concrete values and rules. Every value is implemented in [`tokens.css`](tokens.css) and can be seen in [`example.html`](example.html).
+The [philosophy and principles](../README.en.md) turned into concrete values and rules. Every value is implemented in [`tokens.css`](tokens.css). Reading mode can be seen in [`example.html`](example.html), viewing mode in [`example-top.html`](example-top.html).
 
 Values are decided as relationships. Absolute values follow from them.
+
+## 0. Two modes
+
+Some pages are **read** from top to bottom; others are **looked at** to choose where to go. The foundation (type steps, spacing unit, color, contrast, corners, motion) is shared; only the rules of composition differ by mode.
+
+| | Reading mode | Viewing mode |
+| --- | --- | --- |
+| Examples | Articles, blogs, documents | Top pages, service and product introductions |
+| Composition | A text column and a side column for notes | Full-width sections stacked vertically |
+| Side column | Used (notes, contents, captions) | Not used |
+| Images | Diagrams on plates, with captions | Photographs cropped and shown large |
+| Between sections | `--space-8` | `--space-section` (grows with viewport height) |
+| Implementation | `.page` | `.view` |
+
+- When in doubt, ask: "Is this page read from top to bottom, or looked at to choose where to go next?"
+- Do not mix modes within one page. A viewing-mode page links to reading-mode pages.
+- Body paragraphs stay within the 40-character column in both modes.
+- Below, rules that differ by mode are marked [Read] or [View]. Unmarked rules are shared.
 
 ## 1. Type
 
@@ -78,14 +96,42 @@ The base unit `--u` is **half the body line height** (`0.5rlh`). All spacing is 
 
 ## 4. Grid and viewport width
 
+- Side margins are at least `clamp(--space-2, 5vw, --space-8)`.
+- Body paragraphs are at most `40ic`.
+- List bullets and numbers align with the left edge of the text. Only nested lists are indented.
+- Breakpoints are never named after devices (phone, tablet).
+
+### [Read] Text column and side column
+
 - Columns are named CSS Grid lines (`full` / `content` / `side`).
-- The text column is at most `40ic`. Side margins are at least `clamp(--space-2, 5vw, --space-8)`.
 - Leftover width is split **1 on the left : 2 on the right**. The text column sits left of center, and the open space on the right holds the side column and captions.
 - These margins have a limit (left: 2 × `--space-8`, right: 4 ×). On screens wider than the **type area** (text column, side column and their margins), the type area is centered. The asymmetry is kept inside the type area; across the whole screen, it is balanced.
 - There is one breakpoint: **the width where a notes column fits beside 40 characters of body text** (`64em`). Above it, the side column (`.side`) appears. Below it, notes sit in the flow of the text.
 - The text column plus the side column is `.wide`; the full viewport width is `.full`.
-- List bullets and numbers align with the left edge of the text. Only nested lists are indented.
-- Breakpoints are never named after devices (phone, tablet).
+
+### [View] Type area and sections
+
+- The type area is at most two text columns plus `--space-4` between them (`--field`). It is centered, with symmetric margins.
+- Sections fill the type area. An image may span the full viewport with `.full`.
+- No side column for notes. If something needs explaining, write it as the section's text.
+- Grids inside a section (cards and the like) divide the type area equally.
+
+### [View] Section types
+
+A top page holds very different content in each section. Composed freely section by section, the page falls apart. So each section takes one of these types. Whatever the type, the edges of the type area, the space between sections and the type steps are shared. When what should align does align, the page reads as one, however different the contents.
+
+| Type | Composition | Implementation |
+| --- | --- | --- |
+| Introduction | A large heading and one sentence | `h1` and `.lead` |
+| Image | An image filling the type area or the full viewport. A full-bleed image meets the screen's edges, so its corners are not rounded | `figure` with a ratio class |
+| List | Cards of one shape in a grid | `.cards` |
+| Figures | Large numbers with short descriptions | `.figures` |
+| Logos | Logos in one row | `.logos` |
+| Call to action | A heading, one sentence, one button | `.actions` |
+
+- One type per section.
+- Adjacent sections never share a type.
+- Every section's content starts at the left edge of the type area.
 
 ## 5. White space
 
@@ -93,48 +139,49 @@ White space is not what is left over; it is part of the composition. The white a
 
 - **Show the strength of a relationship by the size of the space.** Things close together read as a group. Space grows in this order:
 
-  | Between | Space |
-  | --- | --- |
-  | A heading and its text | `--space-1` |
-  | Paragraphs | `--space-2` |
-  | Text and a figure | `--space-4` |
-  | Sections (before h2) | `--space-8` |
+  | Between | [Read] | [View] |
+  | --- | --- | --- |
+  | A heading and what follows | `--space-1` | `--space-2` |
+  | Paragraphs | `--space-2` | `--space-2` |
+  | Text and a figure | `--space-4` | `--space-4` |
+  | Sections | `--space-8` | `--space-section` |
 
+- `--space-section` is `clamp(--space-8, 20vh, --space-8 × 2)`. In viewing mode each section should read as one composition on one screen, so the space between sections grows with the viewport height.
 - **More space before a heading than after it.** A heading belongs to what follows. Equal space on both sides leaves it floating, belonging to neither.
-- **No symmetry.** A centered composition looks static. The text column sits to the left, and the open space on the right gives the page a direction.
-- **Pause at the start.** A page begins with `--space-8` of space and a heavy rule, a pause before reading.
-- **Never add elements to fill space.** An empty side column can stay empty.
-- **Separate with space.** Rules are used only to mark where a column begins: the top of the page, the frame of a figure.
+- [Read] **No symmetry.** The text column sits to the left, and the open space on the right gives the page a direction.
+- **Pause at the start.** A page begins with `--space-8` of space. No rule.
+- **Never add elements to fill space.** Empty space can stay empty.
+- **Separate with space.** Rules are used only to mark boundaries within content, such as tables and input fields.
 
 ## 6. Images
 
-Images follow the columns and make them visible.
-
-### Width
-
-- An image is exactly as wide as the text column, `.wide` (text plus side column), `.full` (full width), or the side column. Never an in-between width.
-- One large image per section. One image shown large beats many small ones (contrast of extension).
-
-### Making the column visible
+### Crop by default
 
 | Kind of image | Treatment |
 | --- | --- |
-| Shapes that do not match the column (square, portrait, cutouts) | Place on a gray plate `.plate`: column width, 3:2, `--space-3` padding. The image is contained inside |
-| Near-white backgrounds, screenshots, diagrams | Add a 1px frame `.frame` to show the edge |
-| Photographs that match the column | Place at column width as they are |
+| Photographs and other images that can be cropped | Choose a ratio, fill the column width, and crop with `object-fit: cover` |
+| Diagrams, screenshots, cut-out product images and others that must not be cropped | Place on a gray plate `.plate` with `object-fit: contain`: column width, 3:2, `--space-3` padding |
+| Diagrams or screenshots with near-white backgrounds | Add a 1px frame `.frame` to show the edge |
 
+- The plate is a tool for images that cannot be cropped. Not every image gets one.
 - The plate is `--color-plate` (light `oklch(94% 0 0)`, dark `oklch(20% 0 0)`): slightly darker than the background (lighter in dark mode), never louder than the image.
 - Because the plate is always 3:2, plates line up even when the images inside differ.
 
+### Width
+
+- [Read] An image is exactly as wide as the text column, `.wide`, `.full`, or the side column.
+- [View] An image is as wide as the type area or `.full` (the full viewport). Inside a list, as wide as one cell of the grid.
+- Never an in-between width. One large image per section.
+
 ### Ratio and size
 
-- Choose from 1:1, 4:3, 3:2 and 16:9, and keep one ratio within a section.
+- Choose from 1:1, 4:3, 3:2 and 16:9 (`.ratio-1-1` `.ratio-4-3` `.ratio-3-2` `.ratio-16-9`), and keep one ratio within a section.
 - An image is never taller than the viewport. One image can be taken in on one screen.
 
 ### Captions
 
-- Captions (`figcaption`) are small, in the secondary color, and numbered ("Fig. 1").
-- On narrow screens they sit below the image, aligned to its left edge. On wide screens they sit in the side column, aligned to the bottom of the image.
+- [Read] Captions (`figcaption`) are small, in the secondary color, and numbered ("Fig. 1"). On narrow screens they sit below the image; on wide screens in the side column, aligned to the bottom of the image.
+- [View] No captions. If something needs explaining, write it as the section's text.
 
 ### Implementation
 

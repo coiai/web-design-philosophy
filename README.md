@@ -37,7 +37,7 @@
 | [07 操作と反応](docs/07-interaction.md) | 部品の見た目、状態、フィードバック |
 | [08 判断の基準](docs/08-questions.md) | 迷ったときに原則に立ち返る問い |
 
-具体的な数値と規則は [デザインガイドライン](guidelines/README.md) にまとめ、[`tokens.css`](guidelines/tokens.css) に実装している。
+具体的な数値と規則は [デザインガイドライン](guidelines/README.md) にまとめ、[`tokens.css`](guidelines/tokens.css) に実装している。規則は、上から順に読まれるページ（読むモード、[見本](guidelines/example.html)）と、見て選ばれるページ（見るモード、[見本](guidelines/example-top.html)）で分けている。
 
 ## ライセンス
 
