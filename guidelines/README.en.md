@@ -8,11 +8,13 @@ Values are decided as relationships. Absolute values follow from them.
 
 ## 0. Two modes
 
-Some pages are **read** from top to bottom; others are **looked at** to choose where to go. The foundation (type steps, spacing unit, color, contrast, corners, motion) is shared; only the rules of composition differ by mode.
+Some pages are **read** from top to bottom; others are **looked at** to choose where to go. Pages meant to be read are like the body of a book; a top page or a service page is like a book's cover or a poster. The foundation (spacing unit, color, contrast, corners, motion) is shared; the rules for type and composition differ by mode.
 
 | | Reading mode | Viewing mode |
 | --- | --- | --- |
-| Examples | Articles, blogs, documents | Top pages, service and product introductions |
+| Like | The body of a book | A book's cover, a poster |
+| Examples | Articles, blogs, investor relations, documents | Top pages, service and product introductions |
+| Type | Small difference between headings and body (at most 2.5×) | Large difference (up to 8×); headings grow with the screen |
 | Composition | A text column and a side column for notes | Full-width sections stacked vertically |
 | Side column | Used (notes, contents, captions) | Not used |
 | Images | Diagrams on plates, with captions | Photographs cropped and shown large |
@@ -24,23 +26,52 @@ Some pages are **read** from top to bottom; others are **looked at** to choose w
 - Body paragraphs stay within the 40-character column in both modes.
 - Below, rules that differ by mode are marked [Read] or [View]. Unmarked rules are shared.
 
+### [View] Room for expression
+
+A cover or a poster moves people before it asks them to read. In viewing mode, what the rules hold is separated from what is left to the maker.
+
+| Held by the rules | Left to the maker |
+| --- | --- |
+| Minimum contrast ratios, 16px body and 40-character lines, the spacing unit, color roles, corners, easing, `prefers-reduced-motion`, `alt` and keyboard use | The composition of the first screen (the cover), type sizes and placement, image size and cropping, text overlapping images, the size of color areas, motion tied to scrolling |
+
+- The section types (§4) are a starting point when in doubt. The first screen is not bound by them.
+- What is left to the maker never breaks what the rules hold. Freedom of expression rests on the promise that the page can be read and used.
+
 ## 1. Type
 
 | Item | Value | Reason |
 | --- | --- | --- |
 | Body size | 16px (`1rem`) | 12pt of print converted at CSS's 96px per inch (12 ÷ 72 × 96 = 16); also the browser default |
-| Steps | sm 12 / base 16 / md 20 / lg 24 / xl 32 / 2xl 40 (px) | All multiples of 4; at most six steps |
 | Body line height | 1.8 (1.5 for English) | Japanese glyphs fill the em box and need more leading |
-| Heading line height | 1.4 | Large type is set tighter to stay together |
 | Typeface | `system-ui` | Uses the face each device was designed with |
 
 - **Why body text is 16px:** 12pt of print, converted by CSS's definitions (1pt = 1/72 inch, 1px = 1/96 inch), is 16px. It is the body size of paper restated in the display's unit.
 - A CSS px is not a physical length; it is a unit of visual angle that depends on viewing distance, so 16px looks about the same size across devices.
-- Like background brightness, type size can be changed by the reader. Body text is written as `1rem`; when the reader changes the browser's size, every step follows. It does not change with viewport width.
-- **Heading and other sizes are multiples of 4px.** In CSS they are written in 0.25rem steps. Exceptions are allowed, with the reason in a CSS comment.
-- Use as few sizes as possible on a page. Show emphasis with weight and space rather than size.
+- Like background brightness, type size can be changed by the reader. Body text is written as `1rem`; when the reader changes the browser's size, every step follows. Body text does not change with viewport width.
+- **Sizes are multiples of 4px.** In CSS they are written in 0.25rem steps. Exceptions are allowed, with the reason in a CSS comment.
 - Text is left-aligned. Justify only when Japanese punctuation at line ends would otherwise be ragged.
 
+### [Read] Steps for reading
+
+| Item | Value | Reason |
+| --- | --- | --- |
+| Steps | sm 12 / base 16 / md 20 / lg 24 / xl 32 / 2xl 40 (px) | Headings are at most 2.5× the body. A larger jump breaks the flow of reading at every heading |
+| Heading line height | 1.4 | Large type is set tighter to stay together |
+
+- Use as few sizes as possible on a page. Show emphasis with weight and space rather than size.
+
+### [View] Steps for the cover
+
+| Item | Value | Reason |
+| --- | --- | --- |
+| Cover heading (`--display-lg`) | 48–128px | Up to 8× the body. Poster type reaches the eye at a glance, from a distance |
+| Section heading (`--display-sm`) | 32–48px | Up to 3× the body. A section's start is clear even mid-scroll |
+| Supporting steps | sm to xl from reading mode | Body text and the text around it are the same as in reading mode |
+| Display line height | 1.15 | Large type looks loose unless its lines are set close |
+
+- **Widen the difference between roles.** A large gap between headings and body shows at a glance where to look. Do not add middle sizes.
+- **Only display headings change with the viewport width.** As poster type is sized by the sheet, headings are sized by the screen. Both ends of the range are multiples of 4px, with continuous change between them (`clamp()`).
+- Body text and the text around it do not change with viewport width, even in viewing mode.
 ## 2. Line length
 
 | Item | Value |
@@ -122,7 +153,7 @@ A top page holds very different content in each section. Composed freely section
 
 | Type | Composition | Implementation |
 | --- | --- | --- |
-| Introduction | A large heading and one sentence | `h1` and `.lead` |
+| Cover | The first screen. Starts from a large heading and one sentence; the composition is free | `.cover` |
 | Image | An image filling the type area or the full viewport. A full-bleed image meets the screen's edges, so its corners are not rounded | `figure` with a ratio class |
 | List | Cards of one shape in a grid | `.cards` |
 | Figures | Large numbers with short descriptions | `.figures` |
@@ -131,7 +162,7 @@ A top page holds very different content in each section. Composed freely section
 
 - One type per section.
 - Adjacent sections never share a type.
-- Every section's content starts at the left edge of the type area.
+- Every section's content starts at the left edge of the type area. The cover is exempt.
 
 ## 5. White space
 
@@ -188,7 +219,8 @@ White space is not what is left over; it is part of the composition. The white a
 - Always give `img` a `width` and `height`, so the layout does not shift while loading.
 - `alt` says what the image conveys. No images that exist only as decoration.
 - Diagrams you draw use the role colors and support light and dark (`prefers-color-scheme` inside the SVG). Photographs are left as they are.
-- Never put text over an image. Contrast cannot be guaranteed for every image.
+- [Read] Never put text over an image. When images are swapped, contrast cannot be guaranteed.
+- [View] Text may sit over an image, but check the minimum contrast ratio (§8) against the image's colors where the text sits. Check again whenever the image changes.
 
 ## 7. Scroll
 

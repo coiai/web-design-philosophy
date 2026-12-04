@@ -15,6 +15,12 @@
   --leading-body: 1.8;
   --leading-heading: 1.4;
 
+  /* Viewing mode type: display headings follow the screen as poster type follows its sheet.
+     Both ends are multiples of 4px; body text never scales. */
+  --display-lg: clamp(3rem, 8vw, 8rem);              /* 48–128px, up to 8× the body */
+  --display-sm: clamp(2rem, 1rem + 2.5vw, 3rem);     /* 32–48px, up to 3× the body */
+  --leading-display: 1.15;
+
   /* Rhythm: every space is a multiple of half the body line height */
   --u: 0.5rlh;
   --space-1: var(--u);
@@ -167,7 +173,13 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .view > * { grid-column: field; }
 .view > .full { grid-column: full; }
 .view > * + * { margin-block-start: var(--space-section); }
-.view h2 { margin-block-start: 0; }
+.view h1, .view h2 { line-height: var(--leading-display); letter-spacing: 0; }
+.view h1 { font-size: var(--display-lg); }
+.view h2 { font-size: var(--display-sm); margin-block-start: 0; }
+/* The cover: the first screen, composed freely; by default a large heading near the bottom of the screen */
+/* With the site header above it, the cover fills the rest of the first screen */
+.cover { min-block-size: 60svh; display: grid; align-content: end; }
+.view > nav + .cover { margin-block-start: 0; }
 .view h2 + *, .view h3 + * { margin-block-start: var(--space-2); }
 .view p { max-inline-size: var(--measure); }
 .view figure { margin-inline: 0; margin-block-end: 0; }
@@ -180,7 +192,7 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .cards h3 { margin-block-start: var(--space-2); }
 .cards p { margin-block-start: var(--space-1); }
 .figures { display: grid; gap: var(--space-4) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); margin: 0; }
-.figures dd { margin: 0; font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-heading); font-variant-numeric: tabular-nums; }
+.figures dd { margin: 0; font-size: var(--display-sm); font-weight: 700; line-height: var(--leading-heading); font-variant-numeric: tabular-nums; }
 .figures dt { color: var(--color-fg-muted); }
 .figures div { display: flex; flex-direction: column-reverse; }
 .logos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); list-style: none; padding: 0; color: var(--color-fg-muted); }
