@@ -5,58 +5,279 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>読み進める流れを設計する</title>
 <link rel="stylesheet" href="tokens.css">
+<style>
+  /* Demo-only styles. Everything here is built from the tokens in tokens.css. */
+  .demo { margin-block-start: var(--space-4); }
+  .label { display: block; font-size: var(--text-sm); color: var(--color-fg-muted); }
+
+  /* Influences */
+  .sources { display: grid; gap: var(--space-3); margin-block-start: var(--space-4); }
+  .sources dt { font-weight: 700; }
+  .sources dd { margin: 0; }
+
+  /* Type scale */
+  .scale > div { display: grid; grid-template-columns: 4em 1fr; align-items: baseline; gap: var(--space-2); border-block-start: 1px solid var(--color-border); padding-block: var(--space-1); }
+  .scale p { margin: 0; line-height: var(--leading-heading); }
+
+  /* Measure */
+  .measure p { margin: 0; padding-block: var(--space-1); border-inline-start: 2px solid var(--color-fg); padding-inline-start: var(--space-1); }
+  .measure > div + div { margin-block-start: var(--space-3); }
+  /* The measure demo spans both columns so the long sample can exceed 40 characters */
+  @media (width >= 64em) { figure.wide > .measure { grid-column: content-start / side-end; } figure.wide > .measure + figcaption { grid-row: 2; grid-column: content; margin-block-start: var(--space-1); } }
+
+  /* Spacing */
+  .spacing > div { display: grid; grid-template-columns: 7em 1fr; align-items: center; gap: var(--space-2); margin-block-start: var(--space-1); }
+  .spacing span:last-child { block-size: var(--u); background: var(--color-fg); }
+  .compare { display: grid; gap: var(--space-4); }
+  .compare > div { border: 1px solid var(--color-border); padding: var(--space-2); }
+  .compare h3 { margin: 0; font-size: var(--text-md); }
+  .compare p { margin: 0; }
+  .compare .even h3 { margin-block: var(--space-3); }
+  .compare .even p + h3 { margin-block-start: var(--space-3); }
+  .compare .belongs h3 { margin-block: var(--space-6) var(--space-1); }
+  .compare > div > :first-child { margin-block-start: 0; }
+  @media (width >= 40em) { .compare { grid-template-columns: 1fr 1fr; } }
+
+  /* Plates in a row */
+  .plates { display: grid; gap: var(--space-2); }
+  @media (width >= 40em) { .plates { grid-template-columns: repeat(3, 1fr); } }
+  .plates .plate { padding: var(--space-1); }
+
+  /* Color */
+  .swatches { display: grid; gap: var(--space-3) var(--space-2); grid-template-columns: repeat(auto-fill, minmax(10em, 1fr)); }
+  .swatches > div > span:first-child { display: block; aspect-ratio: 3 / 2; outline: 1px solid var(--color-border); outline-offset: -1px; }
+  .swatches code { font-size: var(--text-sm); }
+  .albers { display: grid; grid-template-columns: 1fr 1fr; outline: 1px solid var(--color-border); outline-offset: -1px; }
+  .albers > div { aspect-ratio: 1; display: grid; place-items: center; }
+  .albers > div > span { inline-size: 30%; aspect-ratio: 1; background: oklch(60% 0 0); }
+  .cvd { display: grid; gap: var(--space-2); }
+  .cvd > div { display: grid; grid-template-columns: 4em 1fr; align-items: center; gap: var(--space-2); }
+  .strip { display: flex; gap: var(--space-1); align-items: baseline; flex-wrap: wrap; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border); }
+  .strip a { text-decoration: underline; }
+  .protan { filter: url(#protan); } .deutan { filter: url(#deutan); } .tritan { filter: url(#tritan); }
+  table { border-collapse: collapse; inline-size: 100%; font-size: var(--text-sm); margin-block-start: var(--space-2); }
+  th, td { text-align: start; padding: var(--space-1) var(--space-1) var(--space-1) 0; border-block-end: 1px solid var(--color-border); font-variant-numeric: tabular-nums; }
+
+  /* States, forced for display. Mirrors the button rules in tokens.css. */
+  .states { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .states > div { display: grid; gap: var(--space-1); justify-items: start; }
+  .is-hover { background: var(--color-accent); border-color: var(--color-accent); }
+  .is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .is-active { translate: 0 1px; }
+
+</style>
 </head>
 <body>
+<!-- Color vision simulation: Machado, Oliveira & Fernandes (2009), severity 1.0, in linear RGB -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <filter id="protan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+  <filter id="deutan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+  <filter id="tritan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+</svg>
+
 <main class="page">
   <header class="masthead wide">
-    <p class="meta">Web Design Philosophy　／　ガイドラインの例</p>
+    <p class="meta">Web Design Philosophy　／　思想から設計まで</p>
     <h1>読み進める流れを<br>設計する</h1>
     <p class="lead">紙面は一度に全体が見える。Webは、時間をかけて縦に読み進められる。だから設計するのは画面ではなく、読み進める流れである。</p>
     <nav aria-label="目次">
       <p class="meta">目次</p>
       <ol>
+        <li><a href="#philosophy">思想</a></li>
+        <li><a href="#principles">原則</a></li>
+        <li><a href="#type">文字</a></li>
         <li><a href="#measure">一行の長さ</a></li>
+        <li><a href="#rhythm">縦のリズム</a></li>
+        <li><a href="#grid">グリッド</a></li>
         <li><a href="#space">空白</a></li>
         <li><a href="#image">画像</a></li>
-        <li><a href="#state">状態</a></li>
+        <li><a href="#color">色彩</a></li>
+        <li><a href="#contrast">コントラスト</a></li>
+        <li><a href="#state">操作と状態</a></li>
+        <li><a href="#questions">判断の基準</a></li>
       </ol>
     </nav>
   </header>
 
-  <h2 id="measure">一行の長さ</h2>
-  <p>本文の一行は全角四十字に収める。画面が広くなっても本文の幅は広げず、余った幅は余白か横の列に回す。文字の大きさが変わっても、一行の字数は変わらない。</p>
-  <p>読む人の目は、行の終わりから次の行の始まりへ戻る。行が長すぎると戻る先を見失い、短すぎると戻る回数が増えて、文の流れが途切れる。</p>
+  <h2 id="philosophy">思想</h2>
+  <p>紙のデザイナーは、一枚の紙面の中ですべての関係を決めた。Webでは、画面の幅も高さも読む人ごとに違い、全体を一度に見ることもできない。そこで、固定された寸法ではなく、要素どうしの関係を設計する。</p>
+  <p>紙は光を反射するが、ディスプレイは自ら光を出す。明るさは端末と使う人が決める。サイトは光の範囲を自ら狭めず、背景には純白と完全な黒を使う。</p>
 
   <figure class="wide">
+    <svg class="frame" viewBox="0 0 600 400" role="img" aria-labelledby="fig-paper">
+      <title id="fig-paper">左は一枚の紙面で、全体が一度に見える。右は縦に長いページで、太い枠の範囲だけが画面に見え、下へ流れていく。</title>
+      <rect width="600" height="400" style="fill: var(--color-bg)"/>
+      <rect x="60" y="60" width="180" height="250" style="fill: var(--color-plate)"/>
+      <g style="fill: var(--color-fg-muted)">
+        <rect x="80" y="90" width="90" height="10"/><rect x="80" y="120" width="140" height="4"/><rect x="80" y="134" width="140" height="4"/><rect x="80" y="148" width="100" height="4"/>
+        <rect x="80" y="180" width="140" height="70"/>
+        <rect x="80" y="266" width="140" height="4"/><rect x="80" y="280" width="90" height="4"/>
+        <rect x="380" y="0" width="120" height="400" style="fill: var(--color-plate)"/>
+        <rect x="395" y="20" width="60" height="8"/><rect x="395" y="44" width="90" height="4"/><rect x="395" y="56" width="90" height="4"/>
+        <rect x="395" y="90" width="90" height="50"/>
+        <rect x="395" y="160" width="90" height="4"/><rect x="395" y="172" width="90" height="4"/><rect x="395" y="184" width="70" height="4"/>
+        <rect x="395" y="220" width="60" height="8"/><rect x="395" y="244" width="90" height="4"/><rect x="395" y="256" width="90" height="4"/>
+        <rect x="395" y="290" width="90" height="50"/>
+        <rect x="395" y="360" width="90" height="4"/><rect x="395" y="372" width="90" height="4"/>
+      </g>
+      <rect x="360" y="130" width="160" height="110" style="fill: none; stroke: var(--color-fg); stroke-width: 3"/>
+      <path d="M540 150 V230 M532 220 L540 232 L548 220" style="fill: none; stroke: var(--color-accent); stroke-width: 2"/>
+      <g style="fill: var(--color-fg); font: 14px system-ui, sans-serif">
+        <text x="60" y="340">紙面</text><text x="380" y="125" style="font-size: 12px">画面に見える範囲</text>
+      </g>
+    </svg>
+    <figcaption>紙面は全体が一度に見える。Webのページは、見えている範囲が縦に流れていく。</figcaption>
+  </figure>
+
+  <h2 id="principles">原則</h2>
+  <p>原則は、紙の時代に積み重ねられた考え方を、ディスプレイの条件に置き換えたものである。紙面の答えではなく、関係を扱う考え方として扱う。</p>
+  <dl class="sources">
+    <div><dt>レイアウト</dt><dd>グリッドは秩序のための道具であり、見た目の型ではない。列は比率と関係として持つ。<span class="label">出典：Müller-Brockmann, <i>Grid Systems in Graphic Design</i>, 1981</span></dd></div>
+    <div><dt>色彩</dt><dd>色は単体で決めず、隣り合う色との関係で決める。その関係は数値で守る。<span class="label">出典：Itten, <i>Kunst der Farbe</i>, 1961／Albers, <i>Interaction of Color</i>, 1963</span></dd></div>
+    <div><dt>機能</dt><dd>押せるものは押せるように見せ、操作には必ず反応を返す。いまどこにいるかが分かるようにする。<span class="label">出典：Norman, <i>The Design of Everyday Things</i>, revised ed., 2013</span></dd></div>
+    <div><dt>姿勢</dt><dd>足すより、取り除く。美しさは装飾ではなく、関係の正確さから生まれる。<span class="label">出典：Rams, “Ten principles for good design”, Vitsoe</span></dd></div>
+  </dl>
+
+  <h2 id="type">文字</h2>
+  <p>文字の大きさは、比1.25の段階で決める。本文は使う人のブラウザ設定の大きさ（標準16px）で、すべての段階がそれに従う。強調は大きさより、太さと余白で表す。</p>
+  <div class="demo scale">
+    <div><span class="label">2xl</span><p style="font-size: var(--text-2xl); font-weight: 700">流れ</p></div>
+    <div><span class="label">xl</span><p style="font-size: var(--text-xl); font-weight: 700">読み進める流れ</p></div>
+    <div><span class="label">lg</span><p style="font-size: var(--text-lg); font-weight: 700">読み進める流れを設計する</p></div>
+    <div><span class="label">md</span><p style="font-size: var(--text-md)">読み進める流れを設計する</p></div>
+    <div><span class="label">base</span><p>読み進める流れを設計する</p></div>
+    <div><span class="label">sm</span><p style="font-size: var(--text-sm)">読み進める流れを設計する</p></div>
+  </div>
+
+  <h2 id="measure">一行の長さ</h2>
+  <p>和文の本文は一行40字に収める。英文は60〜66字を目安にする。40字の和文は、欧文のおよそ80字と同じ幅になる。画面が広くなっても本文の幅は広げない。</p>
+  <figure class="wide">
+    <div class="measure">
+      <div><span class="label">20字　短すぎる：行の折り返しが多く、文の流れが途切れる</span><p style="max-inline-size: 20ic">読む人の目は、行の終わりから次の行の始まりへ戻る。短すぎると戻る回数が増える。</p></div>
+      <div><span class="label">40字　この規則の値</span><p style="max-inline-size: 40ic">読む人の目は、行の終わりから次の行の始まりへ戻る。行が長すぎると戻る先を見失い、短すぎると戻る回数が増えて、文の流れが途切れる。</p></div>
+      <div><span class="label">60字以上　長すぎる：次の行の始まりを見失う</span><p>読む人の目は、行の終わりから次の行の始まりへ戻る。行が長すぎると戻る先を見失い、短すぎると戻る回数が増えて、文の流れが途切れる。だから一行の長さに上限を置く。</p></div>
+      <div lang="en"><span class="label" lang="ja">英文 66ch</span><p style="max-inline-size: 66ch">The eye returns from the end of one line to the start of the next. When lines are too long, it loses its place; when too short, it returns too often and the sentence breaks apart.</p></div>
+    </div>
+    <figcaption>同じ文を、異なる行の長さで組んだもの。広い画面では、最後の段落は本文の列を超えて横の列まで伸びる。</figcaption>
+  </figure>
+
+  <h2 id="rhythm">縦のリズム</h2>
+  <p>余白の単位は、本文の行の高さの半分である。余白はすべてこの単位の倍数にする。本文の大きさが変わると単位も変わるので、文字と余白の関係は崩れない。</p>
+  <div class="demo spacing" aria-label="余白の段階">
+    <div><span class="label">--space-1　×1</span><span style="inline-size: var(--space-1)"></span></div>
+    <div><span class="label">--space-2　×2</span><span style="inline-size: var(--space-2)"></span></div>
+    <div><span class="label">--space-3　×3</span><span style="inline-size: var(--space-3)"></span></div>
+    <div><span class="label">--space-4　×4</span><span style="inline-size: var(--space-4)"></span></div>
+    <div><span class="label">--space-6　×6</span><span style="inline-size: var(--space-6)"></span></div>
+    <div><span class="label">--space-8　×8</span><span style="inline-size: var(--space-8)"></span></div>
+  </div>
+
+  <h2 id="grid">グリッド</h2>
+  <p>本文の列は最大40字で、余った幅は左一、右二で分ける。右に開いた空白に、横の列と図の説明を置く。ブレークポイントは一つだけで、本文の横に注釈の列が並べられる幅で横の列が現れる。さらに広い画面では、版面ごと中央に置く。</p>
+  <figure class="wide">
     <img class="frame" src="images/grid.svg" width="1200" height="800" alt="ページの構成図。左の余白、全角四十字の本文の列、横の列、右の広い余白が縦の線で区切られ、横線が縦のリズムを示す。">
-    <figcaption>列と縦のリズム。余った幅は左一、右二で分け、本文の列を左に寄せる。</figcaption>
+    <figcaption>列と縦のリズム。このページ自体が、この構成で組まれている。</figcaption>
   </figure>
 
   <h2 id="space">空白</h2>
-  <p>空白は残り物ではなく、構成の要素である。見出しの前は広く、後ろは狭く空ける。見出しは、続く本文に属するからだ。</p>
-  <p>余白の大きさで、関係の強さを表す。見出しと本文の間より段落の間を、段落の間より節の間を広く取る。空いたところを埋めるために、要素を足すことはしない。</p>
-
-  <h2 id="image">画像</h2>
-  <p>画像は列に従う。幅は列の幅にちょうど合わせ、中途半端な幅にしない。正方形の画像は列の形と合わないので、灰色の台に載せ、台に列の幅を占めさせる。こうすると、画像の形が違っても列の存在が見える。</p>
-
+  <p>空白は残り物ではなく、構成の要素である。関係の強さを空白の大きさで表す。見出しは続く本文に属するので、見出しの前は広く、後ろは狭く空ける。</p>
   <figure class="wide">
-    <div class="plate"><img src="images/squares.svg" width="800" height="800" alt="入れ子になった四つの正方形。外側から明るい灰色、黄土色、赤茶色、暗い赤。"></div>
-    <figcaption>入れ子の正方形。同じ色でも、隣の色によって違って見える。台の灰色が、本文の列の幅を示す。</figcaption>
+    <div class="compare">
+      <div class="even"><span class="label">前後が同じ：見出しがどちらにも属さない</span><p>前の節の終わりの文。</p><h3>見出し</h3><p>続く本文。見出しが前後のどちらに属するか分からない。</p></div>
+      <div class="belongs"><span class="label">前を広く、後ろを狭く：見出しが本文に属する</span><p>前の節の終わりの文。</p><h3>見出し</h3><p>続く本文。見出しと本文がひとつのまとまりに見える。</p></div>
+    </div>
+    <figcaption>同じ要素でも、空白の配り方で関係が変わる。</figcaption>
   </figure>
 
-  <h2 id="state">状態</h2>
-  <p><a href="#measure">本文中のリンク</a>には下線を付け、押せることを見た目で示す。操作には、必ず反応を返す。</p>
-  <p class="actions">
-    <button type="button">送信する</button>
-    <button type="button" disabled>無効</button>
-    <button type="button" aria-busy="true">読み込み中</button>
-  </p>
-  <p>
+  <h2 id="image">画像</h2>
+  <p>画像は列に従う。形が列と合わない画像は灰色の台に載せ、台に列の幅を占めさせる。台の形を3:2に固定するので、中の画像の形が違っても、台どうしは揃って見える。</p>
+  <figure class="wide">
+    <div class="plates">
+      <div class="plate"><img src="images/squares.svg" width="800" height="800" alt="入れ子になった四つの正方形。"></div>
+      <div class="plate"><img src="images/bands.svg" width="600" height="900" alt="縦長の画像。上から赤、橙、青緑、紺の四つの帯。"></div>
+      <div class="plate"><img src="images/grid.svg" width="1200" height="800" alt="横長の構成図。"></div>
+    </div>
+    <figcaption>正方形、縦長、横長。形の違う画像も、台に載せると列が揃う。</figcaption>
+  </figure>
+
+  <h2 id="color">色彩</h2>
+  <p>色は役割で定義し、ライトとダークでそれぞれ値を持つ。基調は無彩色で、色みのある色は強調の一色だけにする。見本は、いまの表示モードの色で描かれている。</p>
+  <div class="demo swatches">
+    <div><span style="background: var(--color-bg)"></span><b>背景</b><br><code>100% / 0%</code></div>
+    <div><span style="background: var(--color-fg)"></span><b>本文</b><br><code>22% / 93%</code></div>
+    <div><span style="background: var(--color-fg-muted)"></span><b>補足</b><br><code>45% / 72%</code></div>
+    <div><span style="background: var(--color-accent)"></span><b>強調</b><br><code>52% / 70%</code></div>
+    <div><span style="background: var(--color-danger)"></span><b>エラー</b><br><code>50% / 72%</code></div>
+    <div><span style="background: var(--color-border)"></span><b>罫線</b><br><code>60% / 50%</code></div>
+    <div><span style="background: var(--color-focus)"></span><b>フォーカス</b><br><code>50% / 75%</code></div>
+    <div><span style="background: var(--color-plate)"></span><b>画像の台</b><br><code>94% / 20%</code></div>
+  </div>
+  <p>数値は OKLCH の明るさ（ライト / ダーク）。</p>
+
+  <figure class="wide">
+    <div class="albers" role="img" aria-label="黒い面と白い面の中央に、同じ明るさの灰色の正方形が置かれている。">
+      <div style="background: oklch(0% 0 0)"><span></span></div>
+      <div style="background: oklch(100% 0 0)"><span></span></div>
+    </div>
+    <figcaption>中央の灰色は、左右とも同じ色である。色は隣の色によって見え方が変わる（Albers 1963）。だから色は単体ではなく、組み合わせで決める。</figcaption>
+  </figure>
+
+  <h2 id="contrast">コントラスト</h2>
+  <p>色の関係は、感覚ではなく数値で守る。実際に隣り合う組み合わせごとに、最低のコントラスト比を決める。明るさの差は色覚の型によらず残るので、これは色弱の人が読めることの保証でもある。</p>
+  <table>
+    <thead><tr><th>組み合わせ</th><th>最低</th><th>ライト</th><th>ダーク</th></tr></thead>
+    <tbody>
+      <tr><td>本文 / 背景</td><td>7:1</td><td>17.31</td><td>17.09</td></tr>
+      <tr><td>補足 / 背景</td><td>4.5:1</td><td>7.44</td><td>8.46</td></tr>
+      <tr><td>強調 / 背景</td><td>4.5:1</td><td>6.11</td><td>7.30</td></tr>
+      <tr><td>エラー / 背景</td><td>4.5:1</td><td>6.63</td><td>7.90</td></tr>
+      <tr><td>背景 / 本文（ボタン）</td><td>7:1</td><td>17.31</td><td>17.09</td></tr>
+      <tr><td>背景 / 強調（ホバー中のボタン）</td><td>4.5:1</td><td>6.11</td><td>7.30</td></tr>
+      <tr><td>罫線 / 背景</td><td>3:1</td><td>3.95</td><td>3.50</td></tr>
+      <tr><td>フォーカス / 背景</td><td>3:1</td><td>6.03</td><td>9.36</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">値は check-contrast.py で計算したもの。1型・2型・3型の色覚をまねた見え方でも、すべて最低値を満たす。</p>
+
+  <figure class="wide">
+    <div class="cvd">
+      <div><span class="label">一般</span><div class="strip"><span>本文と<a href="#contrast">リンク</a></span><span class="error">× エラー</span><button type="button" tabindex="-1">送信する</button></div></div>
+      <div><span class="label">1型</span><div class="strip protan"><span>本文と<a href="#contrast" tabindex="-1">リンク</a></span><span class="error">× エラー</span><button type="button" tabindex="-1">送信する</button></div></div>
+      <div><span class="label">2型</span><div class="strip deutan"><span>本文と<a href="#contrast" tabindex="-1">リンク</a></span><span class="error">× エラー</span><button type="button" tabindex="-1">送信する</button></div></div>
+      <div><span class="label">3型</span><div class="strip tritan"><span>本文と<a href="#contrast" tabindex="-1">リンク</a></span><span class="error">× エラー</span><button type="button" tabindex="-1">送信する</button></div></div>
+    </div>
+    <figcaption>色覚の型ごとの見え方（Machado ほか 2009 の方法でまねたもの）。色の違いが分かりにくくても、下線と記号で区別できる。</figcaption>
+  </figure>
+
+  <h2 id="state">操作と状態</h2>
+  <p>押せるものは押せるように見せ、操作には必ず反応を返す。状態も、色と形の関係の規則に含める。紙にはなかった、ディスプレイならではの設計の対象である。</p>
+  <div class="demo states">
+    <div><button type="button">送信する</button><span class="label">通常</span></div>
+    <div><button type="button" class="is-hover" tabindex="-1">送信する</button><span class="label">ホバー</span></div>
+    <div><button type="button" class="is-focus" tabindex="-1">送信する</button><span class="label">フォーカス</span></div>
+    <div><button type="button" class="is-active" tabindex="-1">送信する</button><span class="label">押下</span></div>
+    <div><button type="button" disabled>送信する</button><span class="label">無効</span></div>
+    <div><button type="button" aria-busy="true" tabindex="-1">送信中…</button><span class="label">読み込み中</span></div>
+  </div>
+  <div class="demo">
     <label>メールアドレス<br>
       <input type="email" aria-invalid="true" aria-describedby="email-error" value="name@">
     </label>
-  </p>
-  <p id="email-error" class="error">× 形式が正しくありません。「@」のあとにドメインを入力してください。</p>
+    <p id="email-error" class="error">× 形式が正しくありません。「@」のあとにドメインを入力してください。</p>
+  </div>
+
+  <h2 id="questions">判断の基準</h2>
+  <p>迷ったときは、次の問いに立ち返る。</p>
+  <ol>
+    <li>これは情報を伝えているか。</li>
+    <li>いま見えている範囲だけで、構成として成立しているか。</li>
+    <li>本文の一行は40字前後に収まっているか。</li>
+    <li>この色は、隣の色との関係で決め、数値で確かめたか。</li>
+    <li>押せるものは押せるように見えるか。操作に反応は返るか。</li>
+    <li>いまどこにいるか、続きがあるかが分かるか。</li>
+    <li>これを取り除いても成り立つか。</li>
+    <li>実際以上に見せたり、誘導したりしていないか。</li>
+  </ol>
 </main>
 </body>
 </html>

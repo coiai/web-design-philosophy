@@ -6,16 +6,17 @@
 
 > **紙面は一度に全体が見える。Webは、時間をかけて縦に読み進められる。だから設計するのは画面ではなく、読み進める流れである。**
 
-## 影響源
+## 出典
 
-| 領域 | 影響源 |
+| 領域 | 出典 |
 | --- | --- |
-| レイアウト | Emil Ruder、Josef Müller-Brockmann |
-| 色彩 | Johannes Itten、Josef Albers |
-| 機能 | Donald A. Norman『誰のためのデザイン』 |
-| 姿勢 | Dieter Rams「良いデザインの10原則」 |
+| レイアウト | Müller-Brockmann, J. (1981). *Grid Systems in Graphic Design*. Niggli. |
+| 色彩 | Itten, J. (1961). *Kunst der Farbe*. Otto Maier.（英訳 *The Art of Color*） |
+| 色彩 | Albers, J. (1963). *Interaction of Color*. Yale University Press. |
+| 機能 | Norman, D. A. (2013). *The Design of Everyday Things* (Revised and expanded ed.). Basic Books.（邦訳『誰のためのデザイン？ 増補・改訂版』新曜社、2015） |
+| 姿勢 | Rams, D. "Ten principles for good design". [Vitsoe](https://www.vitsoe.com/gb/about/good-design) |
 
-紙の時代の巨匠たちの考え方は、固定された紙面を前提にした「答え」ではなく、関係を扱う「考え方」として引き継ぐ。Apple HIG のような既存ガイドラインは部品の使い勝手の参考にとどめ、思想は上記の影響源から組み立てる。
+文中では（著者 年）の形で示す。紙の時代の考え方は、固定された紙面を前提にした「答え」ではなく、関係を扱う「考え方」として扱う。Apple HIG のような既存ガイドラインは部品の使い勝手の参考にとどめる。
 
 ## 構成
 

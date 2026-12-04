@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="800" height="800">
-  <!-- Nested squares after Albers' proportions: gaps of 1/2 unit below, 1 at the sides, 3/2 above -->
+  <!-- Nested squares: gaps of 1/2 unit below, 1 at the sides, 3/2 above -->
   <rect width="200" height="200" fill="#d8d0c2"/>
   <rect x="20" y="30" width="160" height="160" fill="#c9a07a"/>
   <rect x="40" y="60" width="120" height="120" fill="#b4663f"/>

@@ -4,9 +4,9 @@
 :root {
   color-scheme: light dark;
 
-  /* Type: fluid base, ratio 1.25 (major third) */
+  /* Type: the reader's own default size (16px unless changed), ratio 1.25 (major third) */
   --ratio: 1.25;
-  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-base: 1rem;
   --text-sm: calc(var(--text-base) / var(--ratio));
   --text-md: calc(var(--text-base) * var(--ratio));
   --text-lg: calc(var(--text-md) * var(--ratio));

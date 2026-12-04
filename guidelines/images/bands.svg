@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="600" height="900">
+  <!-- Cold-warm contrast in four bands, a portrait image for the plate example -->
+  <rect width="200" height="75" fill="#c8553d"/>
+  <rect y="75" width="200" height="75" fill="#e2a65b"/>
+  <rect y="150" width="200" height="75" fill="#8fb3b8"/>
+  <rect y="225" width="200" height="75" fill="#3d5a73"/>
+</svg>

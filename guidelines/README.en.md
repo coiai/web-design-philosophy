@@ -10,13 +10,15 @@ Values are decided as relationships. Absolute values follow from them.
 
 | Item | Value | Reason |
 | --- | --- | --- |
-| Body size | `clamp(1rem, 0.95rem + 0.25vw, 1.125rem)` (16–18px) | Changes continuously with viewport width |
+| Body size | `1rem` (the reader's browser setting; 16px by default) | Type size is the reader's choice; the site does not change it |
 | Scale ratio | 1.25 | At most six steps; hierarchy is clear at a glance |
 | Steps | sm / base / md / lg / xl / 2xl | sm = base ÷ 1.25, then base × 1.25ⁿ |
 | Body line height | 1.8 (1.5 for English) | Japanese glyphs fill the em box and need more leading |
 | Heading line height | 1.4 | Large type is set tighter to stay together |
 | Typeface | `system-ui` | Uses the face tuned for each device, with no download wait |
 
+- 16px is the browser default, 12pt of print converted at CSS's 96px per inch (12 ÷ 72 × 96). But a CSS px is not a physical length; it is a unit of visual angle that depends on viewing distance, so 16px looks about the same size across devices.
+- Like background brightness, type size is set by the device and the reader. Body text is `1rem` and does not change with viewport width.
 - Use as few sizes as possible on a page. Show emphasis with weight and space rather than size.
 - Text is left-aligned. Justify only when Japanese punctuation at line ends would otherwise be ragged.
 
@@ -47,7 +49,6 @@ Values are decided as relationships. Absolute values follow from them.
 - `ch` is the width of the digit "0" and does not match the average character width of a proportional face. For English, count the characters per line of a typical paragraph in the actual typeface and check it falls within 60–75.
 - Both studies used 1990s screens (800×600, Arial 10pt). The authors themselves write that the findings "do not provide a clear direction for future practice" (1998) and that "there may be a more optimal setting" (2001). Treat the numbers as guides.
 - Bringhurst is cited by section number. Page numbers differ between editions and were not checked against the book.
-- Line-length figures attributed to Ruder and Müller-Brockmann (50–60 characters, under 10 words) could only be found in secondary sources, so they are not cited.
 
 ### References
 
@@ -86,7 +87,7 @@ The base unit `--u` is **half the body line height** (`0.5rlh`). All spacing is 
 
 ## 5. White space
 
-White space is not what is left over; it is part of the composition. Ruder held that the unprinted part of the page has form too, and designed the white areas as carefully as the type.
+White space is not what is left over; it is part of the composition. The white areas are designed as carefully as the type.
 
 - **Show the strength of a relationship by the size of the space.** Things close together read as a group. Space grows in this order:
 
@@ -105,7 +106,7 @@ White space is not what is left over; it is part of the composition. Ruder held 
 
 ## 6. Images
 
-Ruder laid gray behind photographs, or framed them, so the column stayed visible whatever shape the photograph had. On the web too, images follow the columns and make them visible.
+Images follow the columns and make them visible.
 
 ### Width
 
@@ -169,10 +170,11 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 - On optical see-through AR glasses, black emits no light and appears transparent. A pure black background lets only the content float on such devices.
 - After changing a color, run `python3 guidelines/check-contrast.py` to confirm both modes meet the targets.
 - Never carry meaning by color alone. Errors get text, and a symbol where needed.
+- No shadows or gradients that exist only as decoration.
 
 ### Contrast
 
-Color relationships are kept by numbers, not by eye. As Albers showed, a color changes with its neighbors. So minimums are set not only against the background but for **every pair of colors that actually touch**, as a difference in lightness (the WCAG contrast ratio).
+Color relationships are kept by numbers, not by eye. A color changes with its neighbors (Albers 1963). So minimums are set not only against the background but for **every pair of colors that actually touch**, as a difference in lightness (the WCAG contrast ratio).
 
 Lightness differences survive every type of color vision; hue differences do not. Holding contrast ratios as numbers is also how we guarantee that people with color vision deficiencies can read.
 
@@ -208,16 +210,7 @@ Lightness differences survive every type of color vision; hue differences do not
 - Motion is based on 200ms and stops under `prefers-reduced-motion`.
 - No rounded corners (`border-radius: 0`). Shapes follow the straight lines of the grid.
 
-## 10. Lightness
-
-Lightness is care for people and for the environment: reduce transfer size and the number of elements (see [Attitude](../docs/en/02-principles.md#attitude)).
-
-- No web fonts by default. If one is used, subset it to the characters needed.
-- Export images at their displayed size, as AVIF or WebP, with `loading="lazy"`.
-- No images, shadows or gradients that exist only as decoration.
-- No JavaScript for appearance. What CSS can do, CSS does.
-
-## 11. Checklist
+## 10. Checklist
 
 For every new screen, check:
 

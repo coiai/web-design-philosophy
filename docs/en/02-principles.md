@@ -1,10 +1,10 @@
-# 02 Principles: translating the influences to the web
+# 02 Principles
 
-## Layout (Ruder, Müller-Brockmann)
+## Layout
 
-- A grid is a tool for order, not a visual template. On the web, the number and position of columns are not fixed; they are held as **ratios and relationships**.
+- A grid is a tool for order, not a visual template (Müller-Brockmann 1981). On the web, the number and position of columns are not fixed; they are held as **ratios and relationships**.
 - Rather than treating the whole page as one composition, make sure that whatever part is visible at any point while scrolling works as a composition on its own.
-- Ruder's "the first duty of typography is to convey information" is the standard for readability.
+- The first job of type is to convey information. Readability comes before visual preference.
 - White space is designed as part of the composition, not left over. Avoid symmetry; let space give the page a direction.
 - Images follow the columns. When an image's shape does not match the column, a gray field or a frame keeps the column visible.
 
@@ -14,15 +14,15 @@
 - For English body text, aim for **60–66 characters** (range 45–75, never over 80). 40 Japanese characters take about the width of 80 Latin ones. Sources are in the [guidelines](../../guidelines/README.en.md#2-line-length).
 - Line height is a ratio of the type size, so readability holds when the size changes.
 
-## Color (Itten, Albers)
+## Color
 
-- Itten's seven contrasts (hue, light-dark, cold-warm, complementary, simultaneous, saturation, extension) are the categories for choosing color.
-- From Albers' observation that a color changes with its neighbors: a color is never decided alone, but by **the background it sits on and the colors next to it**.
+- The seven contrasts (hue, light-dark, cold-warm, complementary, simultaneous, saturation, extension) are the categories for choosing color (Itten 1961).
+- A color changes with its neighbors (Albers 1963). So a color is never decided alone, but by **the background it sits on and the colors next to it**.
 - Those relationships are kept **by numbers**, not by eye. Every pair of colors that actually touch has a minimum contrast ratio. Lightness differences survive every type of color vision, so this is also how we guarantee that people with color vision deficiencies can read. Never distinguish by hue alone.
 - Paper reflects light; a display emits it, and its brightness is set by the device and the person using it. So a site does not narrow its own range of light: backgrounds are pure white and pure black.
 - Displays have conditions paper does not: brightness, gamut, dark mode, user settings. So colors are defined by **role**, not by fixed values, and checked in each environment.
 
-## Function (Norman, *The Design of Everyday Things*)
+## Function (Norman 2013)
 
 - Anything that can be pressed or typed into looks like it (affordances, signifiers).
 - Every action gets an immediate response (feedback).
@@ -30,7 +30,7 @@
 
 ## Attitude
 
-Remove rather than add. The other sections decide how to compose; this one decides what to keep and what not to add. It is influenced by Dieter Rams' "Ten principles for good design".
+Remove rather than add. The other sections decide how to compose; this one decides what to keep and what not to add. Source: Rams, "Ten principles for good design" (Vitsoe).
 
 - No element that does not serve reading, finding or acting.
 - Beauty comes from precise relationships, not decoration. Not one space without a reason.
@@ -38,4 +38,3 @@ Remove rather than add. The other sections decide how to compose; this one decid
 - Design steps back as a tool; the content and the person using it come first.
 - Never make things seem more than they are. No manipulation or dark patterns.
 - Do not chase trends. Use new technology only when it improves expression.
-- Reduce transfer and processing. Lightness is care for people and for the environment.

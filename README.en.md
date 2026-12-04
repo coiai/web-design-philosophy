@@ -6,16 +6,17 @@ A philosophy, principles and specification for web design in the age of the disp
 
 > **A printed page can be seen whole at once. A web page is read over time, scrolling downward. So what we design is not the screen, but the flow of reading.**
 
-## Influences
+## Sources
 
-| Area | Influences |
+| Area | Source |
 | --- | --- |
-| Layout | Emil Ruder, Josef Müller-Brockmann |
-| Color | Johannes Itten, Josef Albers |
-| Function | Donald A. Norman, *The Design of Everyday Things* |
-| Attitude | Dieter Rams, "Ten principles for good design" |
+| Layout | Müller-Brockmann, J. (1981). *Grid Systems in Graphic Design*. Niggli. |
+| Color | Itten, J. (1961). *Kunst der Farbe*. Otto Maier. (English: *The Art of Color*) |
+| Color | Albers, J. (1963). *Interaction of Color*. Yale University Press. |
+| Function | Norman, D. A. (2013). *The Design of Everyday Things* (Revised and expanded ed.). Basic Books. |
+| Attitude | Rams, D. "Ten principles for good design". [Vitsoe](https://www.vitsoe.com/gb/about/good-design) |
 
-The masters of the print era worked on a fixed page. We inherit their thinking not as fixed "answers" but as ways of handling relationships. Existing guidelines such as Apple's HIG are a reference for how components behave; the philosophy itself is built from the influences above.
+In the text, sources are cited as (author year). Thinking from the print era is treated not as fixed "answers" for a fixed page, but as ways of handling relationships. Existing guidelines such as Apple's HIG are only a reference for how components behave.
 
 ## Structure
 
