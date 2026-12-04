@@ -119,7 +119,7 @@ Ruder laid gray behind photographs, or framed them, so the column stayed visible
 | Near-white backgrounds, screenshots, diagrams | Add a 1px frame `.frame` to show the edge |
 | Photographs that match the column | Place at column width as they are |
 
-- The plate is `--color-plate` (light `oklch(93% 0.004 90)`, dark `oklch(25% 0.004 90)`): slightly darker than the background (lighter in dark mode), never louder than the image.
+- The plate is `--color-plate` (light `oklch(94% 0 0)`, dark `oklch(20% 0 0)`): slightly darker than the background (lighter in dark mode), never louder than the image.
 - Because the plate is always 3:2, plates line up even when the images inside differ.
 
 ### Ratio and size
@@ -153,18 +153,19 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 
 | Role | Light | Dark | Contrast with background |
 | --- | --- | --- | --- |
-| `--color-bg` background | `oklch(98% 0.005 90)` | `oklch(18% 0.005 90)` | — |
-| `--color-fg` body text | `oklch(22% 0 0)` | `oklch(93% 0.005 90)` | at least 7:1 |
+| `--color-bg` background | `oklch(100% 0 0)` (pure white) | `oklch(0% 0 0)` (pure black) | — |
+| `--color-fg` body text | `oklch(22% 0 0)` | `oklch(93% 0 0)` | at least 7:1 |
 | `--color-fg-muted` secondary | `oklch(45% 0 0)` | `oklch(72% 0 0)` | at least 4.5:1 |
 | `--color-accent` emphasis, links | `oklch(52% 0.2 28)` | `oklch(70% 0.17 28)` | at least 4.5:1 |
 | `--color-danger` errors | `oklch(50% 0.19 25)` | `oklch(72% 0.16 25)` | at least 4.5:1 |
 | `--color-border` rules, input borders | `oklch(60% 0 0)` | `oklch(50% 0 0)` | at least 3:1 |
 | `--color-focus` focus | `oklch(50% 0.2 255)` | `oklch(75% 0.14 255)` | at least 3:1 |
-| `--color-plate` image plate | `oklch(93% 0.004 90)` | `oklch(25% 0.004 90)` | — (no text on it) |
+| `--color-plate` image plate | `oklch(94% 0 0)` | `oklch(20% 0 0)` | — (no text on it) |
 
 - The base is achromatic. Only one hue is used, for emphasis (light-dark contrast leads; hue contrast is kept to one point).
 - The accent covers only a small part of the screen (contrast of extension). The smaller the area, the stronger it reads.
-- The background is never pure white or pure black. It leans slightly warm to soften the glare of the screen.
+- **The background is pure white in light mode and pure black in dark mode.** Brightness is set by the device and the person using it. A site has no reason to narrow the range of light from the start; it uses the full range it can show. On devices short of light, such as AR glasses, all the more so.
+- On optical see-through AR glasses, black emits no light and appears transparent. A pure black background lets only the content float on such devices.
 - After changing a color, run `python3 guidelines/check-contrast.py` to confirm both modes meet the targets.
 - Never carry meaning by color alone. Errors get text, and a symbol where needed.
 

@@ -18,6 +18,7 @@
 
 - Itten's seven contrasts (hue, light-dark, cold-warm, complementary, simultaneous, saturation, extension) are the categories for choosing color.
 - From Albers' observation that a color changes with its neighbors: a color is never decided alone, but by **the background it sits on and the colors next to it**.
+- Paper reflects light; a display emits it, and its brightness is set by the device and the person using it. So a site does not narrow its own range of light: backgrounds are pure white and pure black.
 - Displays have conditions paper does not: brightness, gamut, dark mode, user settings. So colors are defined by **role**, not by fixed values, and checked in each environment.
 
 ## Function (Norman, *The Design of Everyday Things*)
