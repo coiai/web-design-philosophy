@@ -38,13 +38,25 @@ Values are decided as relationships. Absolute values follow from them.
 | --- | --- |
 | W3C, Requirements for Japanese Text Layout ([jlreq](https://www.w3.org/TR/jlreq/)) | Optimal line length is at most about 40 characters horizontal, about 52 vertical |
 | [WCAG 2.2 SC 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) (AAA) | No more than 80 characters, or 40 for CJK, because CJK characters are about twice as wide |
-| Bringhurst, *The Elements of Typographic Style*, [§2.1.2](https://webtypography.net/2.1.2) | 45–75 characters is satisfactory; 66 (letters and spaces) is ideal; 40–50 for multiple columns |
-| Dyson & Kipping (1998), Dyson & Haselgrove (2001) | On screen, long lines (100 cpl) can be read faster, but comprehension and perceived readability favor around 55 |
+| Bringhurst, *The Elements of Typographic Style*, §2.1.2 | 45–75 characters is satisfactory; 66 (letters and spaces) is ideal; 40–50 for multiple columns (wording checked at [webtypography.net](https://webtypography.net/2.1.2)) |
+| Dyson & Kipping (1998) | Across six lengths from 25 to 100 cpl, 100 was read faster than 25, with no difference in comprehension; 55 was rated easiest to read. In a second experiment, with the unused screen area beside the text set to gray, line length made no difference to reading rate when paging |
+| Dyson & Haselgrove (2001) | Comparing 25, 55 and 100 cpl, comprehension was significantly better at 55 than 100, and 55 was read faster than 25. The authors conclude that "a line length of 55 cpl appears to support effective reading in terms of both rate and comprehension" (p. 608) |
 | Shaikh & Chaparro (2005) | 95 cpl was fastest; satisfaction did not differ by length, and preferences split |
 
 - 40 Japanese characters take about the width of 80 Latin characters (the WCAG limit). The English target of 60–66 leaves room below that limit and favors comprehension over speed.
 - `ch` is the width of the digit "0" and does not match the average character width of a proportional face. For English, count the characters per line of a typical paragraph in the actual typeface and check it falls within 60–75.
+- Both studies used 1990s screens (800×600, Arial 10pt). The authors themselves write that the findings "do not provide a clear direction for future practice" (1998) and that "there may be a more optimal setting" (2001). Treat the numbers as guides.
+- Bringhurst is cited by section number. Page numbers differ between editions and were not checked against the book.
 - Line-length figures attributed to Ruder and Müller-Brockmann (50–60 characters, under 10 words) could only be found in secondary sources, so they are not cited.
+
+### References
+
+- Bringhurst, R. *The Elements of Typographic Style*. Hartley & Marks. §2.1.2 "Choose a comfortable measure".
+- Dyson, M. C., & Kipping, G. J. (1998). The effects of line length and method of movement on patterns of reading from screen. *Visible Language*, 32(2), 150–181. [journals.uc.edu](https://journals.uc.edu/index.php/vl/article/view/5671)
+- Dyson, M. C., & Haselgrove, M. (2001). The influence of reading speed and line length on the effectiveness of reading from screen. *International Journal of Human-Computer Studies*, 54(4), 585–612. [doi:10.1006/ijhc.2001.0458](https://doi.org/10.1006/ijhc.2001.0458)
+- Shaikh, A. D., & Chaparro, B. S. (2005). The effects of line length on reading performance of online news. *Proceedings of the Human Factors and Ergonomics Society Annual Meeting*.
+- W3C. *Requirements for Japanese Text Layout* (jlreq). [w3.org/TR/jlreq](https://www.w3.org/TR/jlreq/)
+- W3C. *Understanding SC 1.4.8: Visual Presentation*. [w3.org](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)
 
 ## 3. Vertical rhythm
 

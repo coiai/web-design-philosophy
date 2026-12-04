@@ -38,13 +38,25 @@
 | --- | --- |
 | W3C「日本語組版処理の要件」（[jlreq](https://www.w3.org/TR/jlreq/)） | 最適な行長は横組で最大40字程度、縦組で最大52字程度 |
 | [WCAG 2.2 達成基準 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)（AAA） | 一行は80字以下、CJK は40字以下。CJK の文字は欧文のおよそ2倍の幅があるため |
-| Bringhurst『The Elements of Typographic Style』[§2.1.2](https://webtypography.net/2.1.2) | 45〜75字が満足できる範囲、66字（字間・語間を含む）が理想、段組みでは40〜50字 |
-| Dyson & Kipping（1998）、Dyson & Haselgrove（2001） | 画面では長い行（100字）の方が速く読めることがあるが、理解度と読みやすさの評価は55字前後が高い |
+| Bringhurst『The Elements of Typographic Style』§2.1.2 | 45〜75字が満足できる範囲、66字（字間・語間を含む）が理想、段組みでは40〜50字（文言は [webtypography.net](https://webtypography.net/2.1.2) で確認） |
+| Dyson & Kipping（1998） | 25〜100字の6段階を比べると、100字が25字より速く読めたが、読解には差がなかった。読みやすいと感じたのは55字。ただし本文の横の空いた画面を灰色にした2つ目の実験では、紙面のように送る読み方で行長による速さの差が消えた |
+| Dyson & Haselgrove（2001） | 25・55・100字を比べると、読解は55字が100字より有意に良かった。55字は25字より速く読めた。著者の結論は「55字は速さと読解の両面で効果的な読みを支える」（p. 608） |
 | Shaikh & Chaparro（2005） | 95字が最も速い。満足度は行長で変わらず、好みは人によって分かれる |
 
 - 日本語の40字は、欧文に直すとおよそ80字の幅になる（WCAG の上限と同じ）。英文の目安を60〜66字に置くのは、上限から余裕を残し、速さより理解しやすさを取るためである。
 - `ch` は数字「0」の幅で、プロポーショナルな書体では実際の一字の平均幅と一致しない。英文では、使う書体で代表的な段落の一行の字数を数え、60〜75字に入るかを確かめる。
+- 2本の研究は1990年代の画面（800×600、Arial 10pt）で行われた。著者自身も「実践への明確な方向は示せない」（1998）、「より良い値が他にあるかもしれない」（2001）と書いている。数値は目安として扱う。
+- Bringhurst は節番号で示す。ページは版によって異なり、原書では確かめていない。
 - ルーダーとミューラー＝ブロックマンの行長の数値（一行50〜60字、10語以下など）は二次資料でしか確認できていないため、根拠には挙げない。
+
+### 参考文献
+
+- Bringhurst, R. *The Elements of Typographic Style*. Hartley & Marks. §2.1.2 "Choose a comfortable measure".
+- Dyson, M. C., & Kipping, G. J. (1998). The effects of line length and method of movement on patterns of reading from screen. *Visible Language*, 32(2), 150–181. [journals.uc.edu](https://journals.uc.edu/index.php/vl/article/view/5671)
+- Dyson, M. C., & Haselgrove, M. (2001). The influence of reading speed and line length on the effectiveness of reading from screen. *International Journal of Human-Computer Studies*, 54(4), 585–612. [doi:10.1006/ijhc.2001.0458](https://doi.org/10.1006/ijhc.2001.0458)
+- Shaikh, A. D., & Chaparro, B. S. (2005). The effects of line length on reading performance of online news. *Proceedings of the Human Factors and Ergonomics Society Annual Meeting*.
+- W3C. *Requirements for Japanese Text Layout* (jlreq). [w3.org/TR/jlreq](https://www.w3.org/TR/jlreq/)
+- W3C. *Understanding SC 1.4.8: Visual Presentation*. [w3.org](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)
 
 ## 3. 縦のリズム
 
