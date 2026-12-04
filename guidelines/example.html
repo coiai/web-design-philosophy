@@ -64,6 +64,14 @@
   .is-hover { background: var(--color-accent); border-color: var(--color-accent); }
   .is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .is-active { translate: 0 1px; }
+  .motion { display: grid; gap: var(--space-2); }
+  .motion > div { display: grid; grid-template-columns: 7em 1fr; align-items: center; gap: var(--space-2); }
+  .track { border-block-end: 1px solid var(--color-border); padding-block: var(--space-1); container-type: inline-size; }
+  .track span { display: block; inline-size: var(--space-2); aspect-ratio: 1; background: var(--color-fg); animation: travel 1.6s var(--ease) infinite alternate; }
+  /* Exception: linear is shown only as the counterexample. */
+  .track.linear span { animation-timing-function: linear; }
+  @keyframes travel { to { translate: calc(100cqi - var(--space-2)); } }
+  @media (prefers-reduced-motion: reduce) { .track span { animation: none; } }
 
 </style>
 </head>
@@ -139,14 +147,14 @@
   </dl>
 
   <h2 id="type">文字</h2>
-  <p>文字の大きさは、比1.25の段階で決める。本文は使う人のブラウザ設定の大きさ（標準16px）で、すべての段階がそれに従う。強調は大きさより、太さと余白で表す。</p>
+  <p>本文は16pxである。印刷の12ptを、CSSの1インチ＝96pxで換算した値で、ブラウザの標準の大きさでもある。見出しなどの大きさは4pxの倍数で決める。強調は大きさより、太さと余白で表す。</p>
   <div class="demo scale">
-    <div><span class="label">2xl</span><p style="font-size: var(--text-2xl); font-weight: 700">流れ</p></div>
-    <div><span class="label">xl</span><p style="font-size: var(--text-xl); font-weight: 700">読み進める流れ</p></div>
-    <div><span class="label">lg</span><p style="font-size: var(--text-lg); font-weight: 700">読み進める流れを設計する</p></div>
-    <div><span class="label">md</span><p style="font-size: var(--text-md)">読み進める流れを設計する</p></div>
-    <div><span class="label">base</span><p>読み進める流れを設計する</p></div>
-    <div><span class="label">sm</span><p style="font-size: var(--text-sm)">読み進める流れを設計する</p></div>
+    <div><span class="label">40px</span><p style="font-size: var(--text-2xl); font-weight: 700">流れ</p></div>
+    <div><span class="label">32px</span><p style="font-size: var(--text-xl); font-weight: 700">読み進める流れ</p></div>
+    <div><span class="label">24px</span><p style="font-size: var(--text-lg); font-weight: 700">読み進める流れを設計する</p></div>
+    <div><span class="label">20px</span><p style="font-size: var(--text-md)">読み進める流れを設計する</p></div>
+    <div><span class="label">16px</span><p>読み進める流れを設計する</p></div>
+    <div><span class="label">12px</span><p style="font-size: var(--text-sm)">読み進める流れを設計する</p></div>
   </div>
 
   <h2 id="measure">一行の長さ</h2>
@@ -259,6 +267,13 @@
     <div><button type="button" disabled>送信する</button><span class="label">無効</span></div>
     <div><button type="button" aria-busy="true" tabindex="-1">送信中…</button><span class="label">読み込み中</span></div>
   </div>
+  <figure class="wide">
+    <div class="motion" aria-hidden="true">
+      <div><span class="label">イージングあり</span><div class="track"><span></span></div></div>
+      <div><span class="label">等速（使わない）</span><div class="track linear"><span></span></div></div>
+    </div>
+    <figcaption>動きには必ずイージングを付ける。等速の動きは、始まりと終わりが急で機械的に見える。</figcaption>
+  </figure>
   <div class="demo">
     <label>メールアドレス<br>
       <input type="email" aria-invalid="true" aria-describedby="email-error" value="name@">

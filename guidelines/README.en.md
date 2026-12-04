@@ -10,15 +10,16 @@ Values are decided as relationships. Absolute values follow from them.
 
 | Item | Value | Reason |
 | --- | --- | --- |
-| Body size | `1rem` (the reader's browser setting; 16px by default) | Type size is the reader's choice; the site does not change it |
-| Scale ratio | 1.25 | At most six steps; hierarchy is clear at a glance |
-| Steps | sm / base / md / lg / xl / 2xl | sm = base ÷ 1.25, then base × 1.25ⁿ |
+| Body size | 16px (`1rem`) | 12pt of print converted at CSS's 96px per inch (12 ÷ 72 × 96 = 16); also the browser default |
+| Steps | sm 12 / base 16 / md 20 / lg 24 / xl 32 / 2xl 40 (px) | All multiples of 4; at most six steps |
 | Body line height | 1.8 (1.5 for English) | Japanese glyphs fill the em box and need more leading |
 | Heading line height | 1.4 | Large type is set tighter to stay together |
-| Typeface | `system-ui` | Uses the face tuned for each device, with no download wait |
+| Typeface | `system-ui` | Uses the face each device was designed with |
 
-- 16px is the browser default, 12pt of print converted at CSS's 96px per inch (12 ÷ 72 × 96). But a CSS px is not a physical length; it is a unit of visual angle that depends on viewing distance, so 16px looks about the same size across devices.
-- Like background brightness, type size is set by the device and the reader. Body text is `1rem` and does not change with viewport width.
+- **Why body text is 16px:** 12pt of print, converted by CSS's definitions (1pt = 1/72 inch, 1px = 1/96 inch), is 16px. It is the body size of paper restated in the display's unit.
+- A CSS px is not a physical length; it is a unit of visual angle that depends on viewing distance, so 16px looks about the same size across devices.
+- Like background brightness, type size can be changed by the reader. Body text is written as `1rem`; when the reader changes the browser's size, every step follows. It does not change with viewport width.
+- **Heading and other sizes are multiples of 4px.** In CSS they are written in 0.25rem steps. Exceptions are allowed, with the reason in a CSS comment.
 - Use as few sizes as possible on a page. Show emphasis with weight and space rather than size.
 - Text is left-aligned. Justify only when Japanese punctuation at line ends would otherwise be ragged.
 
@@ -83,6 +84,7 @@ The base unit `--u` is **half the body line height** (`0.5rlh`). All spacing is 
 - These margins have a limit (left: 2 × `--space-8`, right: 4 ×). On screens wider than the **type area** (text column, side column and their margins), the type area is centered. The asymmetry is kept inside the type area; across the whole screen, it is balanced.
 - There is one breakpoint: **the width where a notes column fits beside 40 characters of body text** (`64em`). Above it, the side column (`.side`) appears. Below it, notes sit in the flow of the text.
 - The text column plus the side column is `.wide`; the full viewport width is `.full`.
+- List bullets and numbers align with the left edge of the text. Only nested lists are indented.
 - Breakpoints are never named after devices (phone, tablet).
 
 ## 5. White space
@@ -207,6 +209,7 @@ Lightness differences survive every type of color vision; hue differences do not
 
 - Touch targets are at least 44px in each direction.
 - Respond to an action within 0.1 seconds. If that is not possible, show loading.
+- **Every motion has easing.** `transition` and `animation` use `--ease`, never `linear`. Real objects do not start or stop abruptly.
 - Motion is based on 200ms and stops under `prefers-reduced-motion`.
 - No rounded corners (`border-radius: 0`). Shapes follow the straight lines of the grid.
 
