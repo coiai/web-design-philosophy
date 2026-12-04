@@ -21,6 +21,8 @@
   /* Type scale */
   .scale > div { display: grid; grid-template-columns: 4em 1fr; align-items: baseline; gap: var(--space-2); border-block-start: 1px solid var(--color-border); padding-block: var(--space-1); }
   .scale p { margin: 0; line-height: var(--leading-heading); }
+  .scale.display > div:nth-child(-n+2) p { line-height: var(--leading-display); }
+  .scale.display > div { grid-template-columns: 7em 1fr; }
 
   /* Measure */
   .measure p { margin: 0; padding-block: var(--space-1); border-inline-start: 2px solid var(--color-fg); padding-inline-start: var(--space-1); }
@@ -96,7 +98,8 @@
       <ol>
         <li><a href="#philosophy">思想</a></li>
         <li><a href="#principles">原則</a></li>
-        <li><a href="#type">文字</a></li>
+        <li><a href="#type">文字（本文）</a></li>
+        <li><a href="#type-cover">文字（表紙）</a></li>
         <li><a href="#measure">一行の長さ</a></li>
         <li><a href="#rhythm">縦のリズム</a></li>
         <li><a href="#grid">グリッド</a></li>
@@ -153,7 +156,7 @@
     <div><dt>姿勢</dt><dd>足すより、取り除く。美しさは装飾ではなく、関係の正確さから生まれる。<span class="label">出典：Rams, “Ten principles for good design”, Vitsoe</span></dd></div>
   </dl>
 
-  <h2 id="type">文字</h2>
+  <h2 id="type">文字（本文）</h2>
   <p>本文は16pxである。印刷の12ptを、CSSの1インチ＝96pxで換算した値で、ブラウザの標準の大きさでもある。見出しなどの大きさは4pxの倍数で決める。強調は大きさより、太さと余白で表す。</p>
   <div class="demo scale">
     <div><span class="label">40px</span><p style="font-size: var(--text-2xl); font-weight: 700">流れ</p></div>
@@ -163,6 +166,19 @@
     <div><span class="label">16px</span><p>読み進める流れを設計する</p></div>
     <div><span class="label">12px</span><p style="font-size: var(--text-sm)">読み進める流れを設計する</p></div>
   </div>
+
+  <h2 id="type-cover">文字（表紙）</h2>
+  <p>トップページやサービスのページは、本の表紙やポスターに当たる。役割ごとの大きさの差を大きくして、どこを見ればよいかを一目で示す。表紙の見出しは本文の最大8倍で、ポスターの文字が紙の大きさで決まるように、画面の幅に合わせて48〜128pxの間で変わる。節の見出しは32〜48px。本文は16pxのまま、画面の幅では変えない。中くらいの大きさは増やさない。</p>
+  <figure class="wide">
+    <div class="demo scale display">
+      <div><span class="label">表紙の見出し<br>48〜128px</span><p style="font-size: var(--display-lg); font-weight: 700">流れ</p></div>
+      <div><span class="label">節の見出し<br>32〜48px</span><p style="font-size: var(--display-sm); font-weight: 700">一目で届く</p></div>
+      <div><span class="label">導入の一文<br>20px</span><p style="font-size: var(--text-md)">読む前に、心を動かす。</p></div>
+      <div><span class="label">本文<br>16px</span><p>本文の大きさは、どちらのページでも変えない。</p></div>
+      <div><span class="label">補足<br>12px</span><p style="font-size: var(--text-sm)">見出しと本文の間の大きさは、使わない。</p></div>
+    </div>
+    <figcaption>表紙の見出しと本文の差は最大8倍。本文のページでは2.5倍にとどめる。見出しの大きさは、いまの画面の幅で描かれている。</figcaption>
+  </figure>
 
   <h2 id="measure">一行の長さ</h2>
   <p>和文の本文は一行40字に収める。英文は60〜66字を目安にする。40字の和文は、欧文のおよそ80字と同じ幅になる。画面が広くなっても本文の幅は広げない。</p>
