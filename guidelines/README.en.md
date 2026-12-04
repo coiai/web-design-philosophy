@@ -199,6 +199,20 @@ White space is not what is left over; it is part of the composition. The white a
 - The plate is `--color-plate` (light `oklch(94% 0 0)`, dark `oklch(20% 0 0)`): slightly darker than the background (lighter in dark mode), never louder than the image.
 - Because the plate is always 3:2, plates line up even when the images inside differ.
 
+### Choosing photographs
+
+Photographs shape the impression of a page more than anything else. Careful typesetting cannot make a page beautiful if its photographs are weak.
+
+- **One subject:** each photograph has one subject; what it shows is clear at a glance.
+- **Real things:** show real work, people, objects and places. No staged stock photography (handshakes, pointing, people smiling at screens).
+- **Natural light:** choose photographs with natural light whose direction can be seen. No heavy filters or over-processing ([Follow nature](../docs/en/01-philosophy.md#follow-nature)).
+- **Matched color:** the photographs on one page share their color temperature, saturation and range of brightness. Do not set highly saturated photographs that compete with the site's colors (neutrals with a blue accent).
+- **Room to crop:** choose photographs with space around the subject, so the subject survives any aspect ratio. Set the subject's position with `object-position`.
+- **Direction:** when a person or object faces a direction, choose a photograph that faces into the page (toward the text).
+- **Corrections only to match:** the only changes allowed are cropping, scaling, and color and brightness corrections that make photographs match each other.
+- **Resolution:** provide twice the pixels of the displayed size, so photographs stay sharp on high-density screens (`srcset`).
+- **Keep the source:** check the license before use, and record the source, photographer and license in `images/photos/CREDITS.md`.
+
 ### Width
 
 - [Read] An image is exactly as wide as the text column, `.wide`, `.full`, or the side column.
@@ -307,6 +321,8 @@ Lightness differences survive every type of color vision; hue differences do not
 
 ## 10. Checklist
 
+Following the rules is not the same as being beautiful. Rules can only check the minimum; beyond that, fix things one at a time with the [refinement process](refinement.en.md).
+
 For every new screen, check:
 
 1. Drag the viewport from 320px to 1920px: does body text stay within 40 characters?
@@ -315,3 +331,16 @@ For every new screen, check:
 4. Does `check-contrast.py` pass in light and dark, and is no meaning carried by color alone?
 5. Does everything work by keyboard alone, with focus always visible?
 6. Can you answer the [questions](../docs/en/08-questions.md)?
+
+## 11. Text
+
+Text is material too. Even in examples, never use placeholder text ("text goes here"): with placeholder text, typesetting cannot be judged.
+
+- **Say it plainly:** headings are short and state one thing.
+- **Write facts:** prefer numbers and concrete facts to adjectives. Avoid words that make things look bigger than they are ("unrivaled", "revolutionary").
+- **[View] A cover headline is at most two lines:** break at a point of meaning, never in the middle of a phrase.
+- **[Read] Short paragraphs:** one topic per paragraph.
+- **Notation (Japanese):**
+  - Use half-width Latin letters and Arabic numerals.
+  - Leave the space between Japanese and Latin text to CSS; do not type spaces by hand.
+  - Use full-width punctuation (「」、。).

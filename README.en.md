@@ -41,7 +41,7 @@ The documents have three layers.
 | [07 Interaction](docs/en/07-interaction.md) | Component appearance, states, feedback |
 | [08 Questions](docs/en/08-questions.md) | Questions that lead back to the principles |
 
-Concrete values and rules are in the [design guidelines](guidelines/README.en.md), implemented in [`tokens.css`](guidelines/tokens.css). The rules differ between pages read from top to bottom (reading mode, [example](guidelines/example.html)) and pages looked at to choose where to go (viewing mode, [example](guidelines/example-top.html)).
+Concrete values and rules are in the [design guidelines](guidelines/README.en.md), implemented in [`tokens.css`](guidelines/tokens.css). The rules differ between pages read from top to bottom (reading mode, [example](guidelines/example.html)) and pages looked at to choose where to go (viewing mode, [example](guidelines/example-top.html)). The [refinement process](guidelines/refinement.en.md), for making a screen that follows the rules beautiful, is written so that AI agents can follow it too ([AGENTS.md](AGENTS.md)).
 
 ## License
 
