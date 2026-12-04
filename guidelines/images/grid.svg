@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="1200" height="800">
+  <style>
+    /* Diagrams use the role colors of tokens.css, so they follow light and dark mode */
+    .bg{fill:#faf8f3}.rhythm{stroke:#e4dfd6}.col{fill:#e9e4da}.line{stroke:#3a3a3a}.ink{fill:#222}.text{fill:#7a7a7a}.block{fill:#c9c3b8}.accent{fill:#b4231c}.label{fill:#555}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1c1b19}.rhythm{stroke:#2c2b28}.col{fill:#34322e}.line{stroke:#9a9890}.ink{fill:#ecebe6}.text{fill:#8e8c86}.block{fill:#4a4843}.accent{fill:#e0574a}.label{fill:#a8a69f}
+    }
+  </style>
+  <rect width="600" height="400" class="bg"/>
+  <!-- vertical rhythm -->
+  <g class="rhythm" stroke-width="1">
+    <path d="M0 40H600M0 60H600M0 80H600M0 100H600M0 120H600M0 140H600M0 160H600M0 180H600M0 200H600M0 220H600M0 240H600M0 260H600M0 280H600M0 300H600M0 320H600M0 340H600M0 360H600"/>
+  </g>
+  <!-- columns: margin 1, content, side, margin 2 -->
+  <rect x="60" y="0" width="300" height="400" class="col" opacity="0.6"/>
+  <rect x="390" y="0" width="110" height="400" class="col" opacity="0.35"/>
+  <g class="line" stroke-width="1">
+    <path d="M60 0V400M360 0V400M390 0V400M500 0V400"/>
+  </g>
+  <!-- masthead rule and text lines -->
+  <rect x="60" y="40" width="440" height="2" class="ink"/>
+  <rect x="60" y="80" width="190" height="14" class="ink"/>
+  <g class="text">
+    <rect x="60" y="140" width="300" height="5"/><rect x="60" y="160" width="300" height="5"/>
+    <rect x="60" y="180" width="300" height="5"/><rect x="60" y="200" width="220" height="5"/>
+    <rect x="60" y="240" width="300" height="5"/><rect x="60" y="260" width="300" height="5"/>
+    <rect x="60" y="280" width="140" height="5"/>
+    <rect x="390" y="140" width="80" height="4"/><rect x="390" y="160" width="60" height="4"/>
+  </g>
+  <rect x="60" y="320" width="300" height="60" class="block"/>
+  <rect x="390" y="370" width="90" height="4" class="text"/>
+  <rect x="60" y="80" width="6" height="14" class="accent"/>
+  <g font-family="system-ui, sans-serif" font-size="11" class="label">
+    <text x="64" y="396">40ic</text>
+    <text x="394" y="396">side</text>
+  </g>
+</svg>

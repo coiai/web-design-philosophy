@@ -25,11 +25,26 @@ Values are decided as relationships. Absolute values follow from them.
 | Item | Value |
 | --- | --- |
 | Japanese body | `40ic` (40 full-width characters) |
-| English body | `66ch` (about 66 characters) |
+| English body | `66ch` (aim for 60–66 characters; range 45–75; never over 80) |
+| English, multiple columns | 40–50 characters |
 
 - `ic` is the CSS unit for the width of one full-width character. The number of characters per line holds when the type size changes.
 - The text column does not get wider on wider screens. Extra width goes to margins or a side column.
 - When the screen is too narrow for 40 characters, text fills the width, leaving the side margins.
+
+### Sources
+
+| Source | Finding |
+| --- | --- |
+| W3C, Requirements for Japanese Text Layout ([jlreq](https://www.w3.org/TR/jlreq/)) | Optimal line length is at most about 40 characters horizontal, about 52 vertical |
+| [WCAG 2.2 SC 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) (AAA) | No more than 80 characters, or 40 for CJK, because CJK characters are about twice as wide |
+| Bringhurst, *The Elements of Typographic Style*, [§2.1.2](https://webtypography.net/2.1.2) | 45–75 characters is satisfactory; 66 (letters and spaces) is ideal; 40–50 for multiple columns |
+| Dyson & Kipping (1998), Dyson & Haselgrove (2001) | On screen, long lines (100 cpl) can be read faster, but comprehension and perceived readability favor around 55 |
+| Shaikh & Chaparro (2005) | 95 cpl was fastest; satisfaction did not differ by length, and preferences split |
+
+- 40 Japanese characters take about the width of 80 Latin characters (the WCAG limit). The English target of 60–66 leaves room below that limit and favors comprehension over speed.
+- `ch` is the width of the digit "0" and does not match the average character width of a proportional face. For English, count the characters per line of a typical paragraph in the actual typeface and check it falls within 60–75.
+- Line-length figures attributed to Ruder and Müller-Brockmann (50–60 characters, under 10 words) could only be found in secondary sources, so they are not cited.
 
 ## 3. Vertical rhythm
 
@@ -50,12 +65,69 @@ The base unit `--u` is **half the body line height** (`0.5rlh`). All spacing is 
 ## 4. Grid and viewport width
 
 - Columns are named CSS Grid lines (`full` / `content` / `side`).
-- The text column is `min(40ic, 100% − side margins)`. Side margins are `clamp(--space-2, 5vw, --space-8)`.
+- The text column is at most `40ic`. Side margins are at least `clamp(--space-2, 5vw, --space-8)`.
+- Leftover width is split **1 on the left : 2 on the right**. The text column sits left of center, and the open space on the right holds the side column and captions.
 - There is one breakpoint: **the width where a notes column fits beside 40 characters of body text** (`64em`). Above it, the side column (`.side`) appears. Below it, notes sit in the flow of the text.
-- Figures and tables that should span the full width use `.full`.
+- The text column plus the side column is `.wide`; the full viewport width is `.full`.
 - Breakpoints are never named after devices (phone, tablet).
 
-## 5. Scroll
+## 5. White space
+
+White space is not what is left over; it is part of the composition. Ruder held that the unprinted part of the page has form too, and designed the white areas as carefully as the type.
+
+- **Show the strength of a relationship by the size of the space.** Things close together read as a group. Space grows in this order:
+
+  | Between | Space |
+  | --- | --- |
+  | A heading and its text | `--space-1` |
+  | Paragraphs | `--space-2` |
+  | Text and a figure | `--space-4` |
+  | Sections (before h2) | `--space-8` |
+
+- **More space before a heading than after it.** A heading belongs to what follows. Equal space on both sides leaves it floating, belonging to neither.
+- **No symmetry.** A centered composition looks static. The text column sits to the left, and the open space on the right gives the page a direction.
+- **Pause at the start.** A page begins with `--space-8` of space and a heavy rule, a pause before reading.
+- **Never add elements to fill space.** An empty side column can stay empty (Rams: as little design as possible).
+- **Separate with space.** Rules are used only to mark where a column begins: the top of the page, the frame of a figure.
+
+## 6. Images
+
+Ruder laid gray behind photographs, or framed them, so the column stayed visible whatever shape the photograph had. On the web too, images follow the columns and make them visible.
+
+### Width
+
+- An image is exactly as wide as the text column, `.wide` (text plus side column), `.full` (full width), or the side column. Never an in-between width.
+- One large image per section. One image shown large beats many small ones (contrast of extension).
+
+### Making the column visible
+
+| Kind of image | Treatment |
+| --- | --- |
+| Shapes that do not match the column (square, portrait, cutouts) | Place on a gray plate `.plate`: column width, 3:2, `--space-3` padding. The image is contained inside |
+| Near-white backgrounds, screenshots, diagrams | Add a 1px frame `.frame` to show the edge |
+| Photographs that match the column | Place at column width as they are |
+
+- The plate is `--color-plate` (light `oklch(93% 0.004 90)`, dark `oklch(25% 0.004 90)`): slightly darker than the background (lighter in dark mode), never louder than the image.
+- Because the plate is always 3:2, plates line up even when the images inside differ.
+
+### Ratio and size
+
+- Choose from 1:1, 4:3, 3:2 and 16:9, and keep one ratio within a section.
+- An image is never taller than the viewport. One image can be taken in on one screen.
+
+### Captions
+
+- Captions (`figcaption`) are small, in the secondary color, and numbered ("Fig. 1").
+- On narrow screens they sit below the image, aligned to its left edge. On wide screens they sit in the side column, aligned to the bottom of the image.
+
+### Implementation
+
+- Always give `img` a `width` and `height`, so the layout does not shift while loading.
+- `alt` says what the image conveys. No images that exist only as decoration.
+- Diagrams you draw use the role colors and support light and dark (`prefers-color-scheme` inside the SVG). Photographs are left as they are.
+- Never put text over an image. Contrast cannot be guaranteed for every image.
+
+## 7. Scroll
 
 - A page is a sequence of sections (`section` and `h2`). Leave `--space-8` before each, so its start is visible.
 - Give headings an `id` so links can jump straight to them (`scroll-margin` keeps space above).
@@ -63,7 +135,7 @@ The base unit `--u` is **half the body line height** (`0.5rlh`). All spacing is 
 - Infinite scroll only for lists with no end (such as timelines). Reading has an end, and the footer must be reachable.
 - Keep elements fixed to the top of the screen to a minimum. Each one shrinks the reading area.
 
-## 6. Color
+## 8. Color
 
 Colors are defined by **role**, with a value for light and for dark (`light-dark()`). The color space is OKLCH, which makes lightness easy to match.
 
@@ -76,6 +148,7 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 | `--color-danger` errors | `oklch(50% 0.19 25)` | `oklch(72% 0.16 25)` | at least 4.5:1 |
 | `--color-border` rules, input borders | `oklch(60% 0 0)` | `oklch(50% 0 0)` | at least 3:1 |
 | `--color-focus` focus | `oklch(50% 0.2 255)` | `oklch(75% 0.14 255)` | at least 3:1 |
+| `--color-plate` image plate | `oklch(93% 0.004 90)` | `oklch(25% 0.004 90)` | — (no text on it) |
 
 - The base is achromatic. Only one hue is used, for emphasis (light-dark contrast leads; hue contrast is kept to one point).
 - The accent covers only a small part of the screen (contrast of extension). The smaller the area, the stronger it reads.
@@ -83,7 +156,7 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 - After changing a color, run `python3 guidelines/check-contrast.py` to confirm both modes meet the targets.
 - Never carry meaning by color alone. Errors get text, and a symbol where needed.
 
-## 7. Interaction and states
+## 9. Interaction and states
 
 | State | Treatment |
 | --- | --- |
@@ -100,7 +173,7 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 - Motion is based on 200ms and stops under `prefers-reduced-motion`.
 - No rounded corners (`border-radius: 0`). Shapes follow the straight lines of the grid.
 
-## 8. Lightness
+## 10. Lightness
 
 Rams' "environmentally friendly" and "as little design as possible", kept through transfer size and the number of elements.
 
@@ -109,12 +182,13 @@ Rams' "environmentally friendly" and "as little design as possible", kept throug
 - No images, shadows or gradients that exist only as decoration.
 - No JavaScript for appearance. What CSS can do, CSS does.
 
-## 9. Checklist
+## 11. Checklist
 
 For every new screen, check:
 
 1. Drag the viewport from 320px to 1920px: does body text stay within 40 characters?
-2. Is every space a `--space-*` token?
-3. Does `check-contrast.py` pass in light and dark, and is no meaning carried by color alone?
-4. Does everything work by keyboard alone, with focus always visible?
-5. Can you answer the [questions](../docs/en/08-questions.md)?
+2. Is every space a `--space-*` token? Is there more space before each heading than after?
+3. Does every image match a column width exactly? Does it have `width`, `height` and `alt`?
+4. Does `check-contrast.py` pass in light and dark, and is no meaning carried by color alone?
+5. Does everything work by keyboard alone, with focus always visible?
+6. Can you answer the [questions](../docs/en/08-questions.md)?

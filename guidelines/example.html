@@ -3,30 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ガイドラインの例</title>
+<title>読み進める流れを設計する</title>
 <link rel="stylesheet" href="tokens.css">
 </head>
 <body>
 <main class="page">
-  <h1>ガイドラインの例</h1>
-  <p class="caption">tokens.css だけで組んだページ。画面幅を変えて確かめる。</p>
-
-  <nav class="side" aria-label="目次">
-    <small>目次</small>
-    <ol>
-      <li><a href="#measure">一行の長さ</a></li>
-      <li><a href="#state">状態</a></li>
-    </ol>
-  </nav>
+  <header class="masthead wide">
+    <p class="meta">Web Design Philosophy　／　ガイドラインの例</p>
+    <h1>読み進める流れを<br>設計する</h1>
+    <p class="lead">紙面は一度に全体が見える。Webは、時間をかけて縦に読み進められる。だから設計するのは画面ではなく、読み進める流れである。</p>
+    <nav aria-label="目次">
+      <p class="meta">目次</p>
+      <ol>
+        <li><a href="#measure">一行の長さ</a></li>
+        <li><a href="#space">空白</a></li>
+        <li><a href="#image">画像</a></li>
+        <li><a href="#state">状態</a></li>
+      </ol>
+    </nav>
+  </header>
 
   <h2 id="measure">一行の長さ</h2>
-  <p>本文の一行は全角四十字前後に収める。画面が広くなっても本文の幅は広げず、余った幅は余白か横の列に回す。紙面は一度に全体が見えるが、Webは時間をかけて縦に読み進められる。だから設計するのは画面ではなく、読み進める流れである。</p>
-  <p>この段落の幅は、文字の大きさが変わっても四十字を保つ。余白は本文の行の高さの半分を単位とし、その倍数だけを使う。</p>
+  <p>本文の一行は全角四十字に収める。画面が広くなっても本文の幅は広げず、余った幅は余白か横の列に回す。文字の大きさが変わっても、一行の字数は変わらない。</p>
+  <p>読む人の目は、行の終わりから次の行の始まりへ戻る。行が長すぎると戻る先を見失い、短すぎると戻る回数が増えて、文の流れが途切れる。</p>
+
+  <figure class="wide">
+    <img class="frame" src="images/grid.svg" width="1200" height="800" alt="ページの構成図。左の余白、全角四十字の本文の列、横の列、右の広い余白が縦の線で区切られ、横線が縦のリズムを示す。">
+    <figcaption>列と縦のリズム。余った幅は左一、右二で分け、本文の列を左に寄せる。</figcaption>
+  </figure>
+
+  <h2 id="space">空白</h2>
+  <p>空白は残り物ではなく、構成の要素である。見出しの前は広く、後ろは狭く空ける。見出しは、続く本文に属するからだ。</p>
+  <p>余白の大きさで、関係の強さを表す。見出しと本文の間より段落の間を、段落の間より節の間を広く取る。空いたところを埋めるために、要素を足すことはしない。</p>
+
+  <h2 id="image">画像</h2>
+  <p>画像は列に従う。幅は列の幅にちょうど合わせ、中途半端な幅にしない。正方形の画像は列の形と合わないので、灰色の台に載せ、台に列の幅を占めさせる。こうすると、画像の形が違っても列の存在が見える。</p>
+
+  <figure class="wide">
+    <div class="plate"><img src="images/squares.svg" width="800" height="800" alt="入れ子になった四つの正方形。外側から明るい灰色、黄土色、赤茶色、暗い赤。"></div>
+    <figcaption>入れ子の正方形。同じ色でも、隣の色によって違って見える。台の灰色が、本文の列の幅を示す。</figcaption>
+  </figure>
 
   <h2 id="state">状態</h2>
-  <p><a href="#measure">本文中のリンク</a>には下線を付ける。</p>
-  <p>
-    <button type="button">押せる</button>
+  <p><a href="#measure">本文中のリンク</a>には下線を付け、押せることを見た目で示す。操作には、必ず反応を返す。</p>
+  <p class="actions">
+    <button type="button">送信する</button>
     <button type="button" disabled>無効</button>
     <button type="button" aria-busy="true">読み込み中</button>
   </p>
@@ -35,7 +56,7 @@
       <input type="email" aria-invalid="true" aria-describedby="email-error" value="name@">
     </label>
   </p>
-  <p id="email-error" class="error">× メールアドレスの形式が正しくありません。「@」のあとにドメインを入力してください。</p>
+  <p id="email-error" class="error">× 形式が正しくありません。「@」のあとにドメインを入力してください。</p>
 </main>
 </body>
 </html>

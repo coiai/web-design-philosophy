@@ -5,10 +5,13 @@
 - A grid is a tool for order, not a visual template. On the web, the number and position of columns are not fixed; they are held as **ratios and relationships**.
 - Rather than treating the whole page as one composition, make sure that whatever part is visible at any point while scrolling works as a composition on its own.
 - Ruder's "the first duty of typography is to convey information" is the standard for readability.
+- White space is designed as part of the composition, not left over. Avoid symmetry; let space give the page a direction.
+- Images follow the columns. When an image's shape does not match the column, a gray field or a frame keeps the column visible.
 
 ## Legibility
 
 - The upper limit for a line of Japanese body text is about **40 full-width characters**. When the screen gets wider, the text column stays the same width; the extra space goes to margins or other columns.
+- For English body text, aim for **60–66 characters** (range 45–75, never over 80). 40 Japanese characters take about the width of 80 Latin ones. Sources are in the [guidelines](../../guidelines/README.en.md#2-line-length).
 - Line height is a ratio of the type size, so readability holds when the size changes.
 
 ## Color (Itten, Albers)
