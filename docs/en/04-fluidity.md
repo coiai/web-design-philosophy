@@ -4,4 +4,4 @@
 - The number of columns is not fixed; it changes with the available width. On wide screens, add margins or side columns, and keep the text column the same width.
 - Type sizes and spacing change continuously with viewport width. Relationships hold better than with stepped changes.
 
-<!-- TODO: rationale for 40 characters, CSS examples (ch, clamp(), etc.) -->
+For concrete values, see the [design guidelines](../../guidelines/README.en.md).

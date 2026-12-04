@@ -1,0 +1,126 @@
+/* Web Design Philosophy — design tokens and base layout.
+   Values are explained in guidelines/README.md. Requires: ic, rlh, light-dark(), oklch(). */
+
+:root {
+  color-scheme: light dark;
+
+  /* Type: fluid base, ratio 1.25 (major third) */
+  --ratio: 1.25;
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-sm: calc(var(--text-base) / var(--ratio));
+  --text-md: calc(var(--text-base) * var(--ratio));
+  --text-lg: calc(var(--text-md) * var(--ratio));
+  --text-xl: calc(var(--text-lg) * var(--ratio));
+  --text-2xl: calc(var(--text-xl) * var(--ratio));
+
+  --leading-body: 1.8;
+  --leading-heading: 1.4;
+
+  /* Rhythm: every space is a multiple of half the body line height */
+  --u: 0.5rlh;
+  --space-1: var(--u);
+  --space-2: calc(var(--u) * 2);
+  --space-3: calc(var(--u) * 3);
+  --space-4: calc(var(--u) * 4);
+  --space-6: calc(var(--u) * 6);
+  --space-8: calc(var(--u) * 8);
+
+  /* Measure: about 40 full-width characters */
+  --measure: 40ic;
+  --margin: clamp(var(--space-2), 5vw, var(--space-8));
+
+  /* Color by role: light-dark(light, dark) */
+  --color-bg: light-dark(oklch(98% 0.005 90), oklch(18% 0.005 90));
+  --color-fg: light-dark(oklch(22% 0 0), oklch(93% 0.005 90));
+  --color-fg-muted: light-dark(oklch(45% 0 0), oklch(72% 0 0));
+  --color-border: light-dark(oklch(60% 0 0), oklch(50% 0 0));
+  --color-accent: light-dark(oklch(52% 0.2 28), oklch(70% 0.17 28));
+  --color-danger: light-dark(oklch(50% 0.19 25), oklch(72% 0.16 25));
+  --color-focus: light-dark(oklch(50% 0.2 255), oklch(75% 0.14 255));
+
+  /* Motion */
+  --duration: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}
+
+html {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: system-ui, sans-serif;
+}
+
+:lang(en) {
+  --leading-body: 1.5;
+  --measure: 66ch;
+}
+
+/* Layout: content column never exceeds the measure; extra width becomes margin */
+.page {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--margin), 1fr)
+    [content-start] min(var(--measure), 100% - 2 * var(--margin))
+    [content-end] minmax(var(--margin), 1fr) [full-end];
+}
+.page > * { grid-column: content; }
+.page > .full { grid-column: full; }
+
+/* Wide screens: a side column appears; the content column keeps its width */
+@media (width >= 64em) {
+  .page {
+    grid-template-columns:
+      [full-start] minmax(var(--margin), 1fr)
+      [content-start] var(--measure)
+      [content-end side-start] minmax(12em, 20em)
+      [side-end] minmax(var(--margin), 1fr) [full-end];
+    column-gap: var(--space-4);
+  }
+  .page > .side { grid-column: side; }
+}
+
+h1, h2, h3 { line-height: var(--leading-heading); margin-block: 0; }
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); margin-block-start: var(--space-8); scroll-margin-block-start: var(--space-4); }
+h3 { font-size: var(--text-md); margin-block-start: var(--space-4); }
+p, ul, ol { margin-block: var(--space-2) 0; }
+small, .caption { font-size: var(--text-sm); color: var(--color-fg-muted); }
+
+/* Interaction states */
+a { color: var(--color-accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+button {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: var(--space-2);
+  font: inherit;
+  color: var(--color-bg);
+  background: var(--color-fg);
+  border: 1px solid var(--color-fg);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+button:hover { background: var(--color-accent); border-color: var(--color-accent); }
+button:active { translate: 0 1px; }
+button:disabled { color: var(--color-fg-muted); background: transparent; border-color: var(--color-border); cursor: not-allowed; }
+[aria-busy="true"] { cursor: progress; }
+
+input, textarea, select {
+  font: inherit;
+  min-block-size: 44px;
+  padding-inline: var(--space-1);
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--color-border);
+}
+[aria-invalid="true"] { border-color: var(--color-danger); }
+.error { color: var(--color-danger); }
+
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }

@@ -4,4 +4,4 @@
 - In both light and dark mode, check that relationships with neighboring colors hold.
 - Contrasts are categorized by Itten's seven contrasts; readability is verified by contrast ratio.
 
-<!-- TODO: list of roles, palette, checking procedure -->
+For concrete values, see the [design guidelines](../../guidelines/README.en.md).

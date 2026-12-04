@@ -13,6 +13,7 @@
 | レイアウト | Emil Ruder、Josef Müller-Brockmann |
 | 色彩 | Johannes Itten、Josef Albers |
 | 機能 | Donald A. Norman『誰のためのデザイン』 |
+| 姿勢 | Dieter Rams「良いデザインの10原則」 |
 
 紙の時代の巨匠たちの考え方は、固定された紙面を前提にした「答え」ではなく、関係を扱う「考え方」として引き継ぐ。Apple HIG のような既存ガイドラインは部品の使い勝手の参考にとどめ、思想は上記の影響源から組み立てる。
 
@@ -34,6 +35,8 @@
 | [06 色彩の体系](docs/06-color.md) | 役割ごとの色、明暗モード、対比の確認 |
 | [07 操作と反応](docs/07-interaction.md) | 部品の見た目、状態、フィードバック |
 | [08 判断の基準](docs/08-questions.md) | 迷ったときに原則に立ち返る問い |
+
+具体的な数値と規則は [デザインガイドライン](guidelines/README.md) にまとめ、[`tokens.css`](guidelines/tokens.css) に実装している。
 
 ## ライセンス
 

@@ -22,3 +22,20 @@
 - Anything that can be pressed or typed into looks like it (affordances, signifiers).
 - Every action gets an immediate response (feedback).
 - On long pages, provide cues for "where am I" and "is there more".
+
+## Attitude (Rams, "Ten principles for good design")
+
+Rams wrote his principles for products, but they hold on the web. The other influences say how to compose; Rams gives the standard for what to keep and what not to add.
+
+| Principle | On the web |
+| --- | --- |
+| Innovative | Use new technology (new CSS units and features) when it improves expression, never for novelty itself |
+| Useful | Nothing that gets in the way of reading, finding or acting |
+| Aesthetic | Beauty comes only from careful work: from precise relationships, not decoration |
+| Understandable | The structure is visible. It can be used without explanation |
+| Unobtrusive | The content and the person using it come first. Design steps back as a tool |
+| Honest | Never make things seem more than they are. No manipulation or dark patterns |
+| Long-lasting | Do not chase trends. Relationships of grid and type do not age |
+| Thorough down to the last detail | Not one space without a reason |
+| Environmentally friendly | Reduce transfer and processing: heavy images, unneeded scripts, web font downloads |
+| As little design as possible | Less, but better. Before adding an element, ask whether one can be removed |

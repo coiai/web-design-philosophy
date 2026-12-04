@@ -3,4 +3,4 @@
 - Define a unit of vertical rhythm. All spacing is a multiple of that unit.
 - Type sizes follow a ratio-based scale (modular scale).
 
-<!-- TODO: base unit, ratio, concrete values -->
+For concrete values, see the [design guidelines](../../guidelines/README.en.md).

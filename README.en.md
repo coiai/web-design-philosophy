@@ -13,6 +13,7 @@ A philosophy, principles and specification for web design in the age of the disp
 | Layout | Emil Ruder, Josef Müller-Brockmann |
 | Color | Johannes Itten, Josef Albers |
 | Function | Donald A. Norman, *The Design of Everyday Things* |
+| Attitude | Dieter Rams, "Ten principles for good design" |
 
 The masters of the print era worked on a fixed page. We inherit their thinking not as fixed "answers" but as ways of handling relationships. Existing guidelines such as Apple's HIG are a reference for how components behave; the philosophy itself is built from the influences above.
 
@@ -34,6 +35,8 @@ The documents have three layers.
 | [06 Color](docs/en/06-color.md) | Colors by role, light and dark, contrast checks |
 | [07 Interaction](docs/en/07-interaction.md) | Component appearance, states, feedback |
 | [08 Questions](docs/en/08-questions.md) | Questions that lead back to the principles |
+
+Concrete values and rules are in the [design guidelines](guidelines/README.en.md), implemented in [`tokens.css`](guidelines/tokens.css).
 
 ## License
 
