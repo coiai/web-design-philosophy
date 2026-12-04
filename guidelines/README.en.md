@@ -161,9 +161,11 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 | `--color-fg` body text | `oklch(22% 0 0)` | `oklch(93% 0 0)` | at least 7:1 |
 | `--color-fg-muted` secondary | `oklch(45% 0 0)` | `oklch(72% 0 0)` | at least 4.5:1 |
 | `--color-accent` emphasis, links | `oklch(52% 0.2 28)` | `oklch(70% 0.17 28)` | at least 4.5:1 |
-| `--color-danger` errors | `oklch(50% 0.19 25)` | `oklch(72% 0.16 25)` | at least 4.5:1 |
+| `--color-danger` errors | `oklch(52% 0.1 25)` | `oklch(72% 0.14 25)` | at least 4.5:1 |
+| `--color-caution` caution | `oklch(52% 0.1 75)` | `oklch(72% 0.14 75)` | at least 4.5:1 |
+| `--color-success` success | `oklch(52% 0.1 150)` | `oklch(72% 0.14 150)` | at least 4.5:1 |
 | `--color-border` rules, input borders | `oklch(60% 0 0)` | `oklch(50% 0 0)` | at least 3:1 |
-| `--color-focus` focus | `oklch(50% 0.2 255)` | `oklch(75% 0.14 255)` | at least 3:1 |
+| `--color-focus` focus | `oklch(52% 0.1 255)` | `oklch(72% 0.14 255)` | at least 3:1 |
 | `--color-plate` image plate | `oklch(94% 0 0)` | `oklch(20% 0 0)` | — (no text on it) |
 
 - The base is achromatic. Only one hue is used, for emphasis (light-dark contrast leads; hue contrast is kept to one point).
@@ -172,6 +174,10 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 - On optical see-through AR glasses, black emits no light and appears transparent. A pure black background lets only the content float on such devices.
 - After changing a color, run `python3 guidelines/check-contrast.py` to confirm both modes meet the targets.
 - Never carry meaning by color alone. Errors get text, and a symbol where needed.
+- **Status colors (error, caution, success, focus) share lightness and chroma; only the hue differs.** Light: lightness 52%, chroma 0.1. Dark: lightness 72%, chroma 0.14. None reads louder than the others, and they sit together in harmony.
+- The chroma is the largest value at which all four hues stay inside the display gamut (sRGB) at that lightness. In light mode the yellowish caution hue sets the limit; in dark mode the blue focus hue does.
+- Status colors are less saturated than the accent. Only the accent is vivid.
+- Status colors have the same lightness, so some people cannot tell them apart. A status is always shown with a symbol (× ! ✓) and words.
 - No shadows or gradients that exist only as decoration.
 
 ### Contrast
@@ -186,6 +192,8 @@ Lightness differences survive every type of color vision; hue differences do not
 | Secondary / background | 4.5:1 | Secondary text, captions, disabled labels | WCAG 1.4.3 (AA) |
 | Accent / background | 4.5:1 | Links | WCAG 1.4.3 |
 | Danger / background | 4.5:1 | Error text | WCAG 1.4.3 |
+| Caution / background | 4.5:1 | Caution text | WCAG 1.4.3 |
+| Success / background | 4.5:1 | Success text | WCAG 1.4.3 |
 | Background / body text | 7:1 | Button labels | WCAG 1.4.6 |
 | Background / accent | 4.5:1 | Button labels on hover | WCAG 1.4.3 |
 | Border / background | 3:1 | Input borders, rules | WCAG 1.4.11 |

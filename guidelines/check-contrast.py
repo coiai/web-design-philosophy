@@ -13,6 +13,8 @@ PAIRS = [
     ("fg-muted", "bg", 4.5, "secondary text, captions"),
     ("accent", "bg", 4.5, "links"),
     ("danger", "bg", 4.5, "error text"),
+    ("caution", "bg", 4.5, "caution text"),
+    ("success", "bg", 4.5, "success text"),
     ("bg", "fg", 7, "button label"),
     ("bg", "accent", 4.5, "button label on hover"),
     ("border", "bg", 3, "input borders, rules"),
@@ -64,4 +66,7 @@ for mode, name in ((0, "light"), (1, "dark")):
     # Links are told apart from body text by an underline, not by color, so this pair is reported, not required.
     v = min(ratio(roles["accent"][mode], roles["fg"][mode], m) for m in CVD.values())
     print(f"{name:5} accent vs fg (info)     -   lowest {v:.2f}  links must keep their underline")
+    # Status colors share lightness and chroma, so they are told apart by symbol and words, not by color.
+    status = [roles[r][mode] for r in ("danger", "caution", "success", "focus")]
+    assert len({(l, c) for l, c, _ in status}) == 1, f"{name}: status colors must share lightness and chroma"
 sys.exit(failed)

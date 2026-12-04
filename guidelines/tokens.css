@@ -34,8 +34,12 @@
   --color-fg-muted: light-dark(oklch(45% 0 0), oklch(72% 0 0));
   --color-border: light-dark(oklch(60% 0 0), oklch(50% 0 0));
   --color-accent: light-dark(oklch(52% 0.2 28), oklch(70% 0.17 28));
-  --color-danger: light-dark(oklch(50% 0.19 25), oklch(72% 0.16 25));
-  --color-focus: light-dark(oklch(50% 0.2 255), oklch(75% 0.14 255));
+  /* Status colors: one lightness and one chroma per mode, only the hue differs.
+     C is the largest value every hue reaches inside sRGB at that lightness (amber limits light, blue limits dark). */
+  --color-danger: light-dark(oklch(52% 0.1 25), oklch(72% 0.14 25));
+  --color-caution: light-dark(oklch(52% 0.1 75), oklch(72% 0.14 75));
+  --color-success: light-dark(oklch(52% 0.1 150), oklch(72% 0.14 150));
+  --color-focus: light-dark(oklch(52% 0.1 255), oklch(72% 0.14 255));
   --color-plate: light-dark(oklch(94% 0 0), oklch(20% 0 0));
 
   /* Corners: squircle (superellipse) for continuous curvature, like curves in nature.
@@ -181,5 +185,7 @@ input, textarea, select {
 }
 [aria-invalid="true"] { border-color: var(--color-danger); }
 .error { color: var(--color-danger); }
+.caution { color: var(--color-caution); }
+.success { color: var(--color-success); }
 
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }

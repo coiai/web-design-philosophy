@@ -21,6 +21,7 @@
 - Those relationships are kept **by numbers**, not by eye. Every pair of colors that actually touch has a minimum contrast ratio. Lightness differences survive every type of color vision, so this is also how we guarantee that people with color vision deficiencies can read. Never distinguish by hue alone.
 - Paper reflects light; a display emits it, and its brightness is set by the device and the person using it. So a site does not narrow its own range of light: backgrounds are pure white and pure black.
 - Displays have conditions paper does not: brightness, gamut, dark mode, user settings. So colors are defined by **role**, not by fixed values, and checked in each environment.
+- Colors of one kind (status colors such as error, caution and success) share lightness and chroma and differ only in hue, so they work as one harmonious set.
 
 ## Function (Norman 2013)
 
