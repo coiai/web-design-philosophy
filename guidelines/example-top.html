@@ -6,21 +6,8 @@
 <title>見本：見るモード（トップページ）</title>
 <link rel="stylesheet" href="tokens.css">
 <style>
-  /* Demo only: the site header and this cover's own composition. Everything else comes from tokens.css. */
+  /* Demo only: the site header. Everything else comes from tokens.css. */
   .site { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
-
-  /* The cover is free composition (Rand 1965: rules make play possible).
-     Here: one very large headline set against a tall strip of image, with white space as silence (Vignelli 2010).
-     What stays held: contrast, 16px body within 40ic, alt text, no text over the image. */
-  .poster { display: grid; gap: var(--space-2) var(--space-4); }
-  .poster img { display: block; inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); corner-shape: var(--corner); }
-  @media (width >= 64em) {
-    .poster { grid-template-columns: 3fr 1fr; grid-template-rows: 1fr auto; }
-    .poster h1 { align-self: end; }
-    .poster figure { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; margin: 0; }
-    .poster img { aspect-ratio: auto; block-size: 100%; }
-    .poster h1, .poster .lead { grid-column: 1; }
-  }
   .site ul { display: flex; flex-wrap: wrap; gap: var(--space-3); list-style: none; padding: 0; margin: 0; }
   .site a { color: var(--color-fg); text-decoration: none; }
   .site a:hover { text-decoration: underline; }
@@ -40,10 +27,9 @@
   </nav>
 
   <!-- 表紙：最初の一画面。構成は自由 -->
-  <section class="cover poster">
+  <section class="cover">
     <h1>業務に合わせて、<br>道具をつくる。</h1>
     <p class="lead">ミナモ設計は、会社の仕事の流れを読み解き、それに合う業務システムを設計して作る、架空の会社です。</p>
-    <figure><img src="images/bands.svg" width="600" height="900" alt="縦に並ぶ、赤、橙、青緑、紺の四つの色の帯。"></figure>
   </section>
 
   <!-- 一覧 -->
@@ -67,11 +53,6 @@
       </li>
     </ul>
   </section>
-
-  <!-- 画像：写真は切り抜いて、画面の全幅に置く -->
-  <figure class="full">
-    <img class="ratio-16-9" src="images/squares.svg" width="800" height="800" alt="入れ子になった四つの正方形を、横長に切り抜いた画像。">
-  </figure>
 
   <!-- 数値 -->
   <section id="numbers">
