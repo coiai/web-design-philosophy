@@ -147,7 +147,7 @@ The base unit `--u` is **half the body line height** (`0.5rlh`). All spacing is 
 - The type area is at most two text columns plus `--space-4` between them (`--field`). It is centered, with symmetric margins.
 - Sections fill the type area. An image may span the full viewport with `.full`.
 - No side column for notes. If something needs explaining, write it as the section's text.
-- Grids inside a section (cards and the like) divide the type area equally.
+- Grids inside a section divide the type area equally.
 
 ### [View] Section types
 
@@ -158,7 +158,7 @@ A top page holds very different content in each section. Composed freely section
 | Cover | The first screen. Starts from a large heading and one sentence; the composition is free | `.cover` |
 | Image | An image filling the type area or the full viewport | `figure` with a ratio class |
 | Text | A heading on the left half, short paragraphs on the right half; each half is one body column | `.split` |
-| List | Cards of one shape in a grid | `.cards` |
+| List | Items of one shape in a grid, not enclosed in boxes | `.grid-list` |
 | Steps | Numbered stages side by side | `ol.steps` |
 | Rows | One item per line (news, case studies): a short label on the left, the title on the right | `ul.rows` |
 | Questions | Press a question to open its answer | `details` in `.faq` |
@@ -332,6 +332,20 @@ Lightness differences survive every type of color vision; hue differences do not
 - **The shape is a squircle (superellipse).** Written as `corner-shape: squircle`. A circular arc changes curvature abruptly where it meets the straight edge; curves in nature change curvature continuously ([Philosophy: Follow nature](../docs/en/01-philosophy.md#follow-nature)).
 - Nested corners: inner radius = outer radius − padding (0 if negative).
 - Browsers without `corner-shape` show a circular arc of the same radius.
+
+### Cards
+
+A card is a box enclosed by a border or a surface. A box marks its content as one "thing", so cards are not the default. Information that only needs to be listed is not boxed; it is aligned by space and left edges (the List type, `.grid-list`).
+
+- **When to use one:** only when the box itself means something.
+  - The whole item is one pressable thing (one link or button), and the pressable area needs to be shown.
+  - Items can be moved, reordered or dismissed.
+  - Items of different kinds are mixed, and space alone does not show where one ends.
+- **When not to:** never box things only to tidy them up. If it works without a box, leave the box out.
+- **Shape:** a 1px border in `--color-border`. No surface color, no shadow. A card is something you press, so its corners are rounded (squircle, 12px).
+- **Images inside:** follow the nested-corner rule. With `--space-3` padding, the inner radius is 12px − padding, below 0, so images keep square corners. Do not run an image to the card's edge: its corners would be cut round.
+- **Response:** the whole pressable area is one link. The text inside keeps the body color and has no underline: the box itself is the sign that it can be pressed. On hover the border turns to the accent color; the keyboard focus outline surrounds the whole card.
+- Implemented as `a.card`.
 
 ## 10. Checklist
 
