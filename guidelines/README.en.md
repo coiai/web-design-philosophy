@@ -343,6 +343,20 @@ A card is a box enclosed by a border or a surface. A box marks its content as on
   - Items of different kinds are mixed, and space alone does not show where one ends.
 - **When not to:** never box things only to tidy them up. If it works without a box, leave the box out.
 - **Shape:** a 1px border in `--color-border`. No surface color, no shadow. A card is something you press, so its corners are rounded (squircle, 12px).
+- **Three forms:**
+
+  | Form | Composition | Implementation |
+  | --- | --- | --- |
+  | Text only | A heading and a short sentence | `a.card` |
+  | Image and text | An image inside the padding, the heading and sentence below | `img` in `a.card` |
+  | Image as background | Image and text on one surface | `a.card.card-cover` |
+
+- **On a card with an image as its background, the text always sits on a solid color.** Never put text directly on a photograph.
+  - Text on a photograph is readable or not depending on the colors underneath, and when the crop changes with the screen width, so does what lies under the text. Do not rely on a part of the photo that happens to be empty; make legibility certain by the layout.
+  - Give the card a surface of the same color as the image's backdrop (`--cover-surface`). Use a cut-out image with a transparent background, or a photograph shot on a plain backdrop.
+  - Never place the image under the text. Keep separate areas for text and image; the image fills the area left below the text, with `object-fit: contain`.
+  - No darkening scrim or gradient to help the text.
+  - Match the text color to the surface. On a light surface, put `color-scheme: light` on the card so the text stays dark even in dark mode. Check the contrast between surface and text against the body text minimum (7:1).
 - **Images inside:** follow the nested-corner rule. With `--space-3` padding, the inner radius is 12px − padding, below 0, so images keep square corners. Do not run an image to the card's edge: its corners would be cut round.
 - **Response:** the whole pressable area is one link. The text inside keeps the body color and has no underline: the box itself is the sign that it can be pressed. On hover the border turns to the accent color; the keyboard focus outline surrounds the whole card.
 - Implemented as `a.card`.
