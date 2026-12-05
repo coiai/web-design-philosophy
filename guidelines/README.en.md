@@ -156,7 +156,7 @@ A top page holds very different content in each section. Composed freely section
 | Type | Composition | Implementation |
 | --- | --- | --- |
 | Cover | The first screen. Starts from a large heading and one sentence; the composition is free | `.cover` |
-| Image | An image filling the type area or the full viewport. A full-bleed image meets the screen's edges, so its corners are not rounded | `figure` with a ratio class |
+| Image | An image filling the type area or the full viewport | `figure` with a ratio class |
 | List | Cards of one shape in a grid | `.cards` |
 | Figures | Large numbers with short descriptions | `.figures` |
 | Logos | Logos in one row | `.logos` |
@@ -199,6 +199,14 @@ White space is not what is left over; it is part of the composition. The white a
 - The plate is a tool for images that cannot be cropped. Not every image gets one.
 - The plate is `--color-plate` (light `oklch(94% 0 0)`, dark `oklch(20% 0 0)`): slightly darker than the background (lighter in dark mode), never louder than the image.
 - Because the plate is always 3:2, plates line up even when the images inside differ.
+
+### Square corners
+
+- **Images keep square corners.** Photographs, diagrams, plates and color swatches are square. Only things you touch, such as buttons and input fields, are rounded ([§9](#9-interaction-and-states)).
+- An image is a window, not an object. The edge of a photograph marks where the world was cut; round the corners and the edge becomes an outline, and the photograph looks like a thing.
+- The edges of a square image lie on the column lines, and its corners are where vertical and horizontal alignment lines cross. Rounded corners remove those crossings.
+- Blocks of text and the type area are rectangles. Square images belong to the same order as the text.
+- On screen, rounded corners read as a sign of something pressable. A rounded image looks like a card to be pressed.
 
 ### Choosing photographs
 
@@ -315,7 +323,7 @@ Lightness differences survive every type of color vision; hue differences do not
 - Respond to an action within 0.1 seconds. If that is not possible, show loading.
 - **Every motion has easing.** `transition` and `animation` use `--ease`, never `linear`. Nothing in nature starts or stops abruptly; we follow nature (see [Philosophy](../docs/en/01-philosophy.md#follow-nature)).
 - Motion is based on 200ms and stops under `prefers-reduced-motion`.
-- **Corners are rounded.** The radius is 12px (`--radius: 0.75rem`).
+- **Corners of things you touch are rounded:** buttons, input fields and the like. The radius is 12px (`--radius: 0.75rem`). Images keep square corners ([§6](#square-corners)).
 - **The shape is a squircle (superellipse).** Written as `corner-shape: squircle`. A circular arc changes curvature abruptly where it meets the straight edge; curves in nature change curvature continuously ([Philosophy: Follow nature](../docs/en/01-philosophy.md#follow-nature)).
 - Nested corners: inner radius = outer radius − padding (0 if negative).
 - Browsers without `corner-shape` show a circular arc of the same radius.

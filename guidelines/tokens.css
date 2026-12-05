@@ -185,8 +185,6 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .view h2 + *, .view h3 + * { margin-block-start: var(--space-2); }
 .view p { max-inline-size: var(--measure); text-wrap: pretty; word-break: auto-phrase; }  /* break at phrases, no one-character last line */
 .view figure { margin-inline: 0; margin-block-end: 0; }
-/* A full-bleed image meets the screen's own edges, so it has no corners of its own */
-.view .full img { border-radius: 0; }
 .view p + .actions { margin-block-start: var(--space-3); }
 
 .cards { display: grid; gap: var(--space-4) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); list-style: none; padding: 0; }
@@ -199,8 +197,9 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .figures div { display: flex; flex-direction: column-reverse; }
 .logos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); list-style: none; padding: 0; color: var(--color-fg-muted); }
 
-/* Every corner is rounded. Nested: inner radius = outer radius - padding (0 if negative). */
-button, input, textarea, select, .plate, figure img, figure svg, .frame, .cards img {
+/* Things you touch are rounded; images are windows and keep square corners.
+   Nested: inner radius = outer radius - padding (0 if negative). */
+button, input, textarea, select {
   border-radius: var(--radius);
   corner-shape: var(--corner);
 }
