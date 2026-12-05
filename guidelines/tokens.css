@@ -183,7 +183,8 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .cover { min-block-size: 60svh; display: grid; align-content: end; }
 .view > nav + .cover { margin-block-start: var(--space-4); }
 .view h2 + *, .view h3 + * { margin-block-start: var(--space-2); }
-.view p { max-inline-size: var(--measure); text-wrap: pretty; word-break: auto-phrase; }  /* break at phrases, no one-character last line */
+.view p { max-inline-size: var(--measure); }
+.view :is(p, dd, summary, .rows a) { text-wrap: pretty; word-break: auto-phrase; }  /* break at phrases, no one-character last line */
 .view figure { margin-inline: 0; margin-block-end: 0; }
 .view p + .actions { margin-block-start: var(--space-3); }
 
@@ -196,6 +197,44 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .figures dt { color: var(--color-fg-muted); }
 .figures div { display: flex; flex-direction: column-reverse; }
 .logos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); list-style: none; padding: 0; color: var(--color-fg-muted); }
+
+/* Text: heading on the left half, paragraphs on the right half; each half is one body column */
+@media (width >= 64em) {
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start; }
+  .split > h2 + * { margin-block-start: 0; }
+}
+.split > div > p:first-child { margin-block-start: 0; }
+
+/* Steps: numbered, read left to right; a rule above each marks the start */
+.steps { display: grid; gap: var(--space-4) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); list-style: none; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; border-block-start: 1px solid var(--color-border); padding-block-start: var(--space-2); }
+.steps li::before { content: counter(step, decimal-leading-zero); display: block; color: var(--color-fg-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.steps h3 { margin-block-start: var(--space-1); }
+.steps p { margin-block-start: var(--space-1); }
+
+/* Rows: one item per line (news, case studies); a short label on the left, the title on the right */
+.rows { list-style: none; padding: 0; border-block-end: 1px solid var(--color-border); }
+.rows li { display: grid; gap: 0 var(--space-3); grid-template-columns: minmax(0, 10em) minmax(0, 1fr); padding-block: var(--space-2); border-block-start: 1px solid var(--color-border); margin: 0; }
+.rows li > :first-child { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.rows a { color: var(--color-fg); text-decoration: none; }
+.rows a:hover { text-decoration: underline; }
+@media (width < 40em) { .rows li { grid-template-columns: 1fr; } }
+
+/* Questions and answers: closed by default; the question is the control */
+.faq details { border-block-start: 1px solid var(--color-border); }
+.faq details:last-child { border-block-end: 1px solid var(--color-border); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); min-block-size: 44px; padding-block: var(--space-2); font-weight: 700; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-weight: 400; color: var(--color-fg-muted); transition: rotate var(--duration) var(--ease); }
+.faq details[open] summary::after { rotate: 45deg; }
+.faq details p { margin-block: 0 var(--space-2); }
+
+/* Facts: a definition table, label on the left */
+.facts { display: grid; grid-template-columns: minmax(0, 8em) minmax(0, 1fr); margin: 0; border-block-end: 1px solid var(--color-border); }
+.facts dd { padding-inline-start: var(--space-3); }  /* padding, not a gap, so the rules stay unbroken */
+.facts dt, .facts dd { margin: 0; padding-block: var(--space-2); border-block-start: 1px solid var(--color-border); }
+.facts dt { color: var(--color-fg-muted); }
+.view .facts { max-inline-size: var(--measure); }
 
 /* Things you touch are rounded; images are windows and keep square corners.
    Nested: inner radius = outer radius - padding (0 if negative). */

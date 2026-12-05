@@ -157,7 +157,12 @@ A top page holds very different content in each section. Composed freely section
 | --- | --- | --- |
 | Cover | The first screen. Starts from a large heading and one sentence; the composition is free | `.cover` |
 | Image | An image filling the type area or the full viewport | `figure` with a ratio class |
+| Text | A heading on the left half, short paragraphs on the right half; each half is one body column | `.split` |
 | List | Cards of one shape in a grid | `.cards` |
+| Steps | Numbered stages side by side | `ol.steps` |
+| Rows | One item per line (news, case studies): a short label on the left, the title on the right | `ul.rows` |
+| Questions | Press a question to open its answer | `details` in `.faq` |
+| Facts | Pairs of label and value (company profile and the like) | `dl.facts` |
 | Figures | Large numbers with short descriptions | `.figures` |
 | Logos | Logos in one row | `.logos` |
 | Call to action | A heading, one sentence, one button | `.actions` |
