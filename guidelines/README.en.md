@@ -208,6 +208,7 @@ White space is not what is left over; it is part of the composition. The white a
 ### Square corners
 
 - **Images keep square corners.** Photographs, diagrams, plates and color swatches are square. Only things you touch, such as buttons and input fields, are rounded ([§9](#9-interaction-and-states)).
+- The only exception is an image running edge to edge across the top of a card: the rounded corners belong to the card, and the image is part of its face ([§9 Cards](#cards)).
 - An image is a window, not an object. The edge of a photograph marks where the world was cut; round the corners and the edge becomes an outline, and the photograph looks like a thing.
 - The edges of a square image lie on the column lines, and its corners are where vertical and horizontal alignment lines cross. Rounded corners remove those crossings.
 - Blocks of text and the type area are rectangles. Square images belong to the same order as the text.
@@ -348,7 +349,7 @@ A card is a box enclosed by a border or a surface. A box marks its content as on
   | Form | Composition | Implementation |
   | --- | --- | --- |
   | Text only | A heading and a short sentence | `a.card` |
-  | Image and text | An image inside the padding, the heading and sentence below | `img` in `a.card` |
+  | Image and text | An image across the top half with no padding, the heading and sentence below | `img` first in `a.card` |
   | Image as background | Image and text on one surface | `a.card.card-cover` |
 
 - **On a card with an image as its background, the text always sits on a solid color.** Never put text directly on a photograph.
@@ -357,7 +358,8 @@ A card is a box enclosed by a border or a surface. A box marks its content as on
   - Never place the image under the text. Keep separate areas for text and image; the image fills the area left below the text, with `object-fit: contain`.
   - No darkening scrim or gradient to help the text.
   - Match the text color to the surface. On a light surface, put `color-scheme: light` on the card so the text stays dark even in dark mode. Check the contrast between surface and text against the body text minimum (7:1).
-- **Images inside:** follow the nested-corner rule. With `--space-3` padding, the inner radius is 12px − padding, below 0, so images keep square corners. Do not run an image to the card's edge: its corners would be cut round.
+- **Padding:** `--space-2`. A card is a small surface, so it is tighter than the spacing between sections.
+- **The image in an image-and-text card:** runs edge to edge across the top half, with no padding. The image becomes the face of the card, so its top two corners are cut round by the card's corners. This is the exception to square image corners (§6): what is rounded is the card, not the image.
 - **Response:** the whole pressable area is one link. The text inside keeps the body color and has no underline: the box itself is the sign that it can be pressed. On hover the border turns to the accent color; the keyboard focus outline surrounds the whole card.
 - Implemented as `a.card`.
 
