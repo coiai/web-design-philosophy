@@ -360,6 +360,7 @@ A card is a box enclosed by a border or a surface. A box marks its content as on
   - No darkening scrim or gradient to help the text.
   - Match the text color to the surface. On a light surface, put `color-scheme: light` on the card so the text stays dark even in dark mode. Check the contrast between surface and text against the body text minimum (7:1).
 - **Padding:** `--space-2`. A card is a small surface, so it is tighter than the spacing between sections.
+- **Between cards:** `--space-1`. The surface color already separates the cards, so the gap only needs to show the edge.
 - **The image in an image-and-text card:** runs edge to edge across the top half, with no padding. The image becomes the face of the card, so its top two corners are cut round by the card's corners. This is the exception to square image corners (§6): what is rounded is the card, not the image.
 - **Response:** the whole pressable area is one link. The text inside keeps the body color and has no underline: the box itself is the sign that it can be pressed. On hover the card casts a restrained shadow, as if lifted slightly (`--shadow-raised`, 200ms with `--ease`). The shadow stays below the point where you notice it was added. No accent blue: it clashes with some photographs. The shadow is soft and falls from above, like that of a thing raised off a surface in daylight ([Follow nature](../docs/en/01-philosophy.md#follow-nature)); the keyboard focus outline surrounds the whole card.
 - Implemented as `a.card`.
