@@ -30,6 +30,8 @@ Leaving room for expression on the cover does not mean abandoning rules. When "u
 
 Apple's HIG helps unify the look and behavior of components. But it is a set of answers to "how to show it", not a philosophy of "why this relationship". Adopting it wholesale only makes a site look like every other site. We use it as a reference for how components behave, and build the philosophy ourselves.
 
+Room for expression is left to the cover. Parts that appear on every page, such as the header, take a form everyone already knows. When no one has to think about how to use them, design steps back as a tool, and the content and the people using it come first.
+
 Running through all of it is an attitude of removing rather than adding: once the relationships are precise, remove what can be removed. (Rams)
 
 ## Follow nature
@@ -39,6 +41,24 @@ Nature is the finest creation. Design follows nature as closely as it can.
 Things in nature do not start or stop abruptly. They have weight; they accelerate and decelerate. Motion on screen behaves the same way. Motion has easing because it follows the motion of nature.
 
 Things on a screen have no weight and no inertia. That is exactly why the behavior of nature has to be given to them by design.
+
+## Windows and things
+
+The elements on a screen are either windows or things. Photographs and diagrams are windows, each cut from the world. Buttons and cards are things you touch.
+
+Only things have rounded corners, and only things cast a shadow when lifted. Windows are square and cast no shadow. The difference in form tells you what can be touched. An image that becomes the face of a card is no longer a window; it is part of the thing.
+
+When something in nature is lifted slightly, its shadow is faint. So a shadow on screen stays below the point where you notice it was added.
+
+## Separate with surfaces and space, not lines
+
+Rules and borders reach the eye before the content does. Separation is made with differences in surface color and with the size of the space between. Where surfaces already separate, the gap need only be wide enough to show the edge. A surface is quieter than an outline.
+
+## Make legibility certain by the layout
+
+On the web, the crop of an image changes with the width of the screen, and so does what lies under the text. Text placed on whatever part happens to be empty becomes unreadable at some width.
+
+So the text always sits on a solid color, and images are laid out so they never overlap it. Legibility is guaranteed by structure, not by chance.
 
 ## Conditions of the web
 

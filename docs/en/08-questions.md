@@ -6,6 +6,10 @@
 - Was this color decided by its relationship to its neighbors? (Albers 1963)
 - Does what can be pressed look pressable? Does every action get a response? (Norman 2013)
 - Can the reader tell where they are, and whether there is more?
+- Is this a window or a thing? Do its corners and shadow match?
+- Could this be separated with surfaces and space instead of lines?
+- Is the text on a solid color at every screen width?
+- Do the parts on every page take a familiar form?
 - Does the cover's freedom rest on what the rules hold? (Rand 1965)
 - Is it shouting with size? Does white space create silence? (Vignelli 2010)
 - Would it still work if this were removed? (Rams)

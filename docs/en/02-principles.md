@@ -7,6 +7,7 @@
 - The first job of type is to convey information. Readability comes before visual preference.
 - White space is designed as part of the composition, not left over. In reading, avoid symmetry; let space give the page a direction.
 - Images follow the columns. Images that can be cropped are cropped to the column's shape; only those that cannot be cropped sit on a gray field or in a frame to show the column.
+- Separate with surface color and space, not with rules.
 - Some pages are read from top to bottom (like the body of a book); others are looked at to choose where to go (like a cover or a poster). On one foundation, only the rules of composition differ ([Guidelines §0](../../guidelines/README.en.md#0-two-modes)).
 
 ## Legibility
@@ -23,12 +24,16 @@
 - Paper reflects light; a display emits it, and its brightness is set by the device and the person using it. So a site does not narrow its own range of light: backgrounds are pure white and pure black.
 - Displays have conditions paper does not: brightness, gamut, dark mode, user settings. So colors are defined by **role**, not by fixed values, and checked in each environment.
 - Colors of one kind (status colors such as error, caution and success) share lightness and chroma and differ only in hue, so they work as one harmonious set.
+- Text always sits on a solid color. When an image and text share one surface, the surface takes the color of the image's backdrop, and the image never overlaps the text.
 
 ## Function (Norman 2013)
 
 - Anything that can be pressed or typed into looks like it (affordances, signifiers).
 - Every action gets an immediate response (feedback).
 - On long pages, provide cues for "where am I" and "is there more".
+- Things you touch have rounded corners; windows (images) are square. The difference in form shows what can be pressed.
+- Keep responses restrained. A hover shadow stays below the point where you notice it was added.
+- Parts that appear on every page (the header and the like) take a familiar form.
 
 ## Cover (viewing mode)
 
