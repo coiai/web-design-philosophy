@@ -249,8 +249,9 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 
 /* Facts: a definition table, label on the left */
 .facts { display: grid; grid-template-columns: minmax(0, 8em) minmax(0, 1fr); margin: 0; }
-/* No rules: rows alternate gray and white. A one-line row is two lines tall (half a line above and below). */
-.facts dt, .facts dd { margin: 0; padding: var(--space-1); }
+/* No rules: rows alternate gray and white. A one-line row is 1.6 lines tall.
+   Exception to the --space-* steps (noted in guidelines §4): a table row is denser than any gap between elements. */
+.facts dt, .facts dd { margin: 0; padding: calc((1.6rlh - 1lh) / 2) var(--space-1); }
 .facts :is(dt, dd):nth-of-type(odd) { background: var(--color-surface); }
 .facts dt { color: var(--color-fg-muted); }
 .view .facts { max-inline-size: var(--measure); }
