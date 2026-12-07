@@ -276,6 +276,7 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 | `--color-border` rules, input borders | `oklch(60% 0 0)` | `oklch(50% 0 0)` | at least 3:1 |
 | `--color-focus` focus | `oklch(52% 0.1 255)` | `oklch(72% 0.14 255)` | at least 3:1 |
 | `--color-plate` image plate | `oklch(94% 0 0)` | `oklch(20% 0 0)` | — (no text on it) |
+| `--color-surface` card surface | `oklch(96% 0 0)` | `oklch(16% 0 0)` | Body text on it 7:1, secondary 4.5:1 or more |
 
 - The base is achromatic. Only one hue is used, for emphasis (light-dark contrast leads; hue contrast is kept to one point).
 - The accent covers only a small part of the screen (contrast of extension). The smaller the area, the stronger it reads.
@@ -343,7 +344,7 @@ A card is a box enclosed by a border or a surface. A box marks its content as on
   - Items can be moved, reordered or dismissed.
   - Items of different kinds are mixed, and space alone does not show where one ends.
 - **When not to:** never box things only to tidy them up. If it works without a box, leave the box out.
-- **Shape:** a 1px border in `--color-border`. No surface color, and no shadow at rest. A card is something you press, so its corners are rounded (squircle, 12px).
+- **Shape:** no border. The surface color `--color-surface`, a gray just off the background, marks the card's edge: a surface separates more quietly than an outline. No shadow at rest. A card is something you press, so its corners are rounded (squircle, 12px).
 - **Three forms:**
 
   | Form | Composition | Implementation |
@@ -360,7 +361,7 @@ A card is a box enclosed by a border or a surface. A box marks its content as on
   - Match the text color to the surface. On a light surface, put `color-scheme: light` on the card so the text stays dark even in dark mode. Check the contrast between surface and text against the body text minimum (7:1).
 - **Padding:** `--space-2`. A card is a small surface, so it is tighter than the spacing between sections.
 - **The image in an image-and-text card:** runs edge to edge across the top half, with no padding. The image becomes the face of the card, so its top two corners are cut round by the card's corners. This is the exception to square image corners (§6): what is rounded is the card, not the image.
-- **Response:** the whole pressable area is one link. The text inside keeps the body color and has no underline: the box itself is the sign that it can be pressed. On hover the card casts a shadow, as if lifted (`--shadow-raised`, 200ms with `--ease`). The border stays gray: an accent-blue border clashes with some photographs. The shadow is soft and falls from above, like that of a thing raised off a surface in daylight ([Follow nature](../docs/en/01-philosophy.md#follow-nature)); the keyboard focus outline surrounds the whole card.
+- **Response:** the whole pressable area is one link. The text inside keeps the body color and has no underline: the box itself is the sign that it can be pressed. On hover the card casts a restrained shadow, as if lifted slightly (`--shadow-raised`, 200ms with `--ease`). The shadow stays below the point where you notice it was added. No accent blue: it clashes with some photographs. The shadow is soft and falls from above, like that of a thing raised off a surface in daylight ([Follow nature](../docs/en/01-philosophy.md#follow-nature)); the keyboard focus outline surrounds the whole card.
 - Implemented as `a.card`.
 
 ## 10. Checklist
