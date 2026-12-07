@@ -161,7 +161,7 @@ A top page holds very different content in each section. Composed freely section
 | List | Items of one shape in a grid, not enclosed in boxes | `.grid-list` |
 | Steps | Numbered stages side by side | `ol.steps` |
 | Rows | One item per line (news, case studies): a short label on the left, the title on the right | `ul.rows` |
-| Questions | Press a question to open its answer | `details` in `.faq` |
+| Questions | With a mouse, hovering a question opens its answer; with touch or keyboard, pressing it does | `details` in `.faq` |
 | Facts | Pairs of label and value (company profile and the like) | `dl.facts` |
 | Figures | Large numbers with short descriptions | `.figures` |
 | Logos | Logos in one row | `.logos` |

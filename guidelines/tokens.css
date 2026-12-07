@@ -236,6 +236,16 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .faq summary::after { content: "+"; font-weight: 400; color: var(--color-fg-muted); transition: rotate var(--duration) var(--ease); }
 .faq details[open] summary::after { rotate: 45deg; }
 .faq details p { margin-block: 0 var(--space-2); }
+/* The answer opens and closes with easing, so the rows below move instead of jumping */
+.faq { interpolate-size: allow-keywords; }
+.faq details::details-content { block-size: 0; overflow: clip; transition: block-size var(--duration) var(--ease), content-visibility var(--duration) allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+/* With a mouse, hovering a question opens it; touch and keyboard still open it by pressing.
+   A short delay before opening, so a pointer passing over does not open everything. */
+@media (hover: hover) and (pointer: fine) {
+  .faq details:hover::details-content { block-size: auto; content-visibility: visible; transition-delay: 100ms; }
+  .faq details:hover summary::after { rotate: 45deg; transition-delay: 100ms; }
+}
 
 /* Facts: a definition table, label on the left */
 .facts { display: grid; grid-template-columns: minmax(0, 8em) minmax(0, 1fr); margin: 0; border-block-end: 1px solid var(--color-border); }
