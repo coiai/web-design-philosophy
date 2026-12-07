@@ -288,7 +288,7 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 - Status colors are less saturated than the accent. Only the accent is vivid.
 - The accent is blue. Red overlaps the error hue and would make emphasis read as a warning. In dark mode its lightness drops to 65% so it keeps a chroma of 0.18, more vivid than the status colors (0.14).
 - Status colors have the same lightness, so some people cannot tell them apart. A status is always shown with a symbol (× ! ✓) and words.
-- No shadows or gradients that exist only as decoration.
+- No shadows or gradients that exist only as decoration. A shadow is used only to show that something is lifted (a card on hover; `--shadow-raised`).
 
 ### Contrast
 
@@ -343,7 +343,7 @@ A card is a box enclosed by a border or a surface. A box marks its content as on
   - Items can be moved, reordered or dismissed.
   - Items of different kinds are mixed, and space alone does not show where one ends.
 - **When not to:** never box things only to tidy them up. If it works without a box, leave the box out.
-- **Shape:** a 1px border in `--color-border`. No surface color, no shadow. A card is something you press, so its corners are rounded (squircle, 12px).
+- **Shape:** a 1px border in `--color-border`. No surface color, and no shadow at rest. A card is something you press, so its corners are rounded (squircle, 12px).
 - **Three forms:**
 
   | Form | Composition | Implementation |
@@ -360,7 +360,7 @@ A card is a box enclosed by a border or a surface. A box marks its content as on
   - Match the text color to the surface. On a light surface, put `color-scheme: light` on the card so the text stays dark even in dark mode. Check the contrast between surface and text against the body text minimum (7:1).
 - **Padding:** `--space-2`. A card is a small surface, so it is tighter than the spacing between sections.
 - **The image in an image-and-text card:** runs edge to edge across the top half, with no padding. The image becomes the face of the card, so its top two corners are cut round by the card's corners. This is the exception to square image corners (§6): what is rounded is the card, not the image.
-- **Response:** the whole pressable area is one link. The text inside keeps the body color and has no underline: the box itself is the sign that it can be pressed. On hover the border turns to the accent color; the keyboard focus outline surrounds the whole card.
+- **Response:** the whole pressable area is one link. The text inside keeps the body color and has no underline: the box itself is the sign that it can be pressed. On hover the card casts a shadow, as if lifted (`--shadow-raised`, 200ms with `--ease`). The border stays gray: an accent-blue border clashes with some photographs. The shadow is soft and falls from above, like that of a thing raised off a surface in daylight ([Follow nature](../docs/en/01-philosophy.md#follow-nature)); the keyboard focus outline surrounds the whole card.
 - Implemented as `a.card`.
 
 ## 10. Checklist
