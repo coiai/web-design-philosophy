@@ -186,7 +186,15 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 /* The cover: the first screen, composed freely; by default a large heading near the bottom of the screen */
 /* With the site header above it, the cover fills the rest of the first screen */
 .cover { min-block-size: 60svh; display: grid; align-content: end; }
-.view > nav + .cover { margin-block-start: var(--space-4); }
+/* Site header: a plain bar at the very top, logo on the left, links on the right.
+   It stays on screen while scrolling; it spans the screen, its content sits in the type area. */
+.view:has(> .site-header) { padding-block-start: 0; }
+.view > .site-header { grid-column: full; display: grid; grid-template-columns: subgrid; position: sticky; inset-block-start: 0; z-index: 1; background: var(--color-bg); }
+.site-header nav { grid-column: field; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--space-2); min-block-size: 3.5rem; /* 56px */ }
+.site-header ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); margin: 0; }
+.site-header a { color: var(--color-fg); text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.view > .site-header + .cover { margin-block-start: var(--space-4); }
 .view h2 + *, .view h3 + * { margin-block-start: var(--space-2); }
 .view p { max-inline-size: var(--measure); }
 .view :is(p, dd, summary, .rows a) { text-wrap: pretty; word-break: auto-phrase; }  /* break at phrases, no one-character last line */

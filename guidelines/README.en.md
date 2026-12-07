@@ -148,6 +148,7 @@ The base unit `--u` is **half the body line height** (`0.5rlh`). All spacing is 
 - Sections fill the type area. An image may span the full viewport with `.full`.
 - No side column for notes. If something needs explaining, write it as the section's text.
 - Grids inside a section divide the type area equally.
+- **Site header:** at the very top of the screen, with no space above it. 56px tall, the site name on the left and the main links on the right. It stays on screen while scrolling. A form everyone already knows, so no one has to think about how to use it (`.site-header`).
 
 ### [View] Section types
 
