@@ -107,13 +107,13 @@
     </ul>
   </section>
 
-  <!-- 一覧（カード）：一件ごとにお知らせのページへ -->
+  <!-- 一覧（画像と文字のカード）：一件ごとにお知らせのページへ -->
   <section id="news">
     <h2>お知らせ</h2>
     <ul class="grid-list">
-      <li><a class="card" href="#news"><p class="meta"><time datetime="2026-11-20">2026.11.20</time></p><h3>年末年始の休業日について</h3></a></li>
-      <li><a class="card" href="#news"><p class="meta"><time datetime="2026-10-02">2026.10.02</time></p><h3>福岡に二つ目の事務所</h3></a></li>
-      <li><a class="card" href="#news"><p class="meta"><time datetime="2026-08-18">2026.08.18</time></p><h3>業務の流れを図にする手順を公開</h3></a></li>
+      <li><a class="card" href="#news"><img src="images/photos/boxes.jpg" width="1280" height="914" alt=""><p class="meta"><time datetime="2026-11-20">2026.11.20</time></p><h3>年末年始の休業日について</h3></a></li>
+      <li><a class="card" href="#news"><img src="images/photos/shaping.jpg" width="1280" height="853" alt=""><p class="meta"><time datetime="2026-10-02">2026.10.02</time></p><h3>福岡に二つ目の事務所</h3></a></li>
+      <li><a class="card" href="#news"><img src="images/photos/tools.jpg" width="1280" height="855" alt=""><p class="meta"><time datetime="2026-08-18">2026.08.18</time></p><h3>業務の流れを図にする手順を公開</h3></a></li>
     </ul>
   </section>
 
@@ -154,18 +154,18 @@
   <section id="more">
     <h2>もっと知る</h2>
     <ul class="grid-list">
-      <!-- 画像と文字 -->
-      <li><a class="card" href="#more">
-        <img src="images/photos/shaping.jpg" width="1280" height="853" alt="">
+      <!-- 画像が背景：文字の下は単色。面の色は画像の背景と同じにし、画像は文字の下に置かない。
+           同じ一覧の項目は、同じ形に揃える -->
+      <li><a class="card card-cover" href="#more" style="color-scheme: light; --cover-surface: #d8d0c2">
         <h3>採用</h3>
         <p>設計者と開発者を募集中。週に1日は現場の調査へ。</p>
+        <img src="images/squares.svg" width="800" height="800" alt="">
       </a></li>
-      <!-- 文字のみ -->
-      <li><a class="card" href="#more">
+      <li><a class="card card-cover" href="#more" style="color-scheme: light; --cover-surface: #d5dbdc">
         <h3>技術の記録</h3>
         <p>調査の手順と、作ったものの設計。月に2本。</p>
+        <img src="images/stack.svg" width="1200" height="800" alt="">
       </a></li>
-      <!-- 画像が背景：文字の下は単色。面の色は画像の背景と同じにし、画像は文字の下に置かない -->
       <li><a class="card card-cover" href="#more" style="color-scheme: light; --cover-surface: #d9d4c7">
         <h3>調査の手引き</h3>
         <p>業務の流れを1枚の図にする手順。無料で公開。</p>

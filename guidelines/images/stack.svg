@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="1200" height="800">
+  <!-- Three bars stacked on a plain ground, a cut-out style image for the cover card -->
+  <rect width="300" height="200" fill="#d5dbdc"/>
+  <rect x="70" y="40" width="160" height="32" fill="#e2a85b"/>
+  <rect x="70" y="84" width="160" height="32" fill="#8fb3bd"/>
+  <rect x="70" y="128" width="160" height="32" fill="#3d5a6c"/>
+</svg>

@@ -313,6 +313,7 @@ button:disabled { color: var(--color-fg-muted); background: transparent; border-
 /* No border: the surface color marks the edge. Hover lifts the card slightly; no accent color, which clashes with some photographs */
 .card:hover { box-shadow: var(--shadow-raised); }
 .card :first-child { margin-block-start: 0; }
+.grid-list > li > .card { box-sizing: border-box; block-size: 100%; }  /* cards in one row share one height */
 .card .meta + * { margin-block-start: var(--space-1); }  /* a label belongs to the title under it */
 /* Image and text: the image fills the top half edge to edge, with no padding.
    It is the face of the card, so the card's rounded corners clip its top corners. */
@@ -322,7 +323,8 @@ button:disabled { color: var(--color-fg-muted); background: transparent; border-
    or a photo shot on a plain backdrop, laid out below the text so the two never overlap.
    Set color-scheme on the card to match the surface, so the text color follows it, not the page. */
 .card-cover { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-block-size: 24em; background: var(--cover-surface, var(--color-plate)); }
-.card-cover > img { grid-row: 3; inline-size: 100%; block-size: 100%; aspect-ratio: auto; object-fit: contain; object-position: 50% 100%; margin: var(--space-2) 0 0; }
+/* block-size 0 + min 100%: the image fills the space left by the text but never sets the card's height */
+.card-cover > img { grid-row: 3; inline-size: 100%; block-size: 0; min-block-size: 100%; aspect-ratio: auto; object-fit: contain; object-position: 50% 100%; margin: var(--space-2) 0 0; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 
 input, textarea, select {

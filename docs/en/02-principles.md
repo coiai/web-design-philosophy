@@ -8,7 +8,7 @@
 - White space is designed as part of the composition, not left over. In reading, avoid symmetry; let space give the page a direction.
 - Images follow the columns. Images that can be cropped are cropped to the column's shape; only those that cannot be cropped sit on a gray field or in a frame to show the column.
 - Separate with surface color and space, not with rules.
-- Set each item of a list as one thing (a card), not as a row between rules.
+- Set each item of a list as one thing (a card), not as a row between rules. Items in one list share one form.
 - Some pages are read from top to bottom (like the body of a book); others are looked at to choose where to go (like a cover or a poster). On one foundation, only the rules of composition differ ([Guidelines §0](../../guidelines/README.en.md#0-two-modes)).
 
 ## Legibility

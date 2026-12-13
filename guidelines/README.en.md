@@ -365,6 +365,7 @@ A card is a box enclosed by a border or a surface. A box marks its content as on
   | Image and text | An image across the top half with no padding, the heading and sentence below | `img` first in `a.card` |
   | Image as background | Image and text on one surface | `a.card.card-cover` |
 
+- **Within one list, cards share one form.** Items of one kind are set in one form. When the forms differ, the viewer reads a difference in kind or weight. Do not mix items with and without images ([Philosophy](../docs/en/01-philosophy.md#set-each-item-of-a-list-as-one-thing)).
 - **On a card with an image as its background, the text always sits on a solid color.** Never put text directly on a photograph.
   - Text on a photograph is readable or not depending on the colors underneath, and when the crop changes with the screen width, so does what lies under the text. Do not rely on a part of the photo that happens to be empty; make legibility certain by the layout.
   - Give the card a surface of the same color as the image's backdrop (`--cover-surface`). Use a cut-out image with a transparent background, or a photograph shot on a plain backdrop.

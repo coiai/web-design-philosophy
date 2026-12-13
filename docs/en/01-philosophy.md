@@ -72,6 +72,8 @@ The main subject sits not at the geometric center of the screen but where the ey
 
 Rows separated by rules put the lines in front of the content. Set each item as a thing (a card), and the items are separated without lines, and what can be pressed is clear. Even short notices with only a date and a title are set this way.
 
+Items in one list look alike. When their forms differ, the viewer reads a difference in kind or weight. When they match, the viewer compares the content, not the form.
+
 ## Conditions of the web
 
 - Screen sizes are not equal
