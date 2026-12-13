@@ -186,6 +186,22 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 /* Inverted: the section takes the other color scheme, so every role flips with it */
 .view > .tone-invert { --tone: var(--color-bg) 0 0; color-scheme: dark; }
 @media (prefers-color-scheme: dark) { .view > .tone-invert { color-scheme: light; } }
+/* Color grounds: the section redefines the color roles, so text, buttons and rules follow the ground.
+   Every hue shares one lightness and chroma, the largest chroma inside sRGB for all hues, so grounds of different hues sit together (as the status colors do).
+   Set the hue per section with style="--hue: 150"; the default is the accent hue. Checked by check-contrast.py for every hue. */
+.view > :is(.tone-deep, .tone-pale) { --hue: 260; --color-accent: var(--color-fg); --color-focus: var(--color-fg); --tone: var(--color-bg) 0 0; }
+.view > .tone-deep {
+  --color-bg: oklch(38% 0.064 var(--hue));
+  --color-fg: oklch(100% 0 0);
+  --color-fg-muted: oklch(86% 0.03 var(--hue));
+  --color-border: oklch(70% 0.05 var(--hue));
+}
+.view > .tone-pale {
+  --color-bg: light-dark(oklch(95% 0.023 var(--hue)), oklch(22% 0.037 var(--hue)));
+  --color-fg: light-dark(oklch(22% 0.02 var(--hue)), oklch(93% 0.01 var(--hue)));
+  --color-fg-muted: light-dark(oklch(42% 0.04 var(--hue)), oklch(75% 0.03 var(--hue)));
+  --color-border: light-dark(oklch(60% 0.04 var(--hue)), oklch(55% 0.04 var(--hue)));
+}
 .view h1, .view h2 { line-height: var(--leading-display); letter-spacing: 0; }
 .view h1 { font-size: var(--display-lg); }
 .view h2 { font-size: var(--display-sm); margin-block-start: 0; }

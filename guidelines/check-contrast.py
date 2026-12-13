@@ -71,4 +71,25 @@ for mode, name in ((0, "light"), (1, "dark")):
     # Status colors share lightness and chroma, so they are told apart by symbol and words, not by color.
     status = [roles[r][mode] for r in ("danger", "caution", "success", "focus")]
     assert len({(l, c) for l, c, _ in status}) == 1, f"{name}: status colors must share lightness and chroma"
+# Color grounds (.tone-deep, .tone-pale) take any hue: check their roles at every 15 degrees.
+def tone_roles(name):
+    block = re.search(r"\.view > \.%s \{(.*?)\}" % name, css, re.S)[1]
+    out = {}
+    for role, value in re.findall(r"--color-([\w-]+): (.+?);", block):
+        parts = re.findall(r"oklch\(([\d.]+)% ([\d.]+) ([\d.]+|var\(--hue\))\)", value)
+        out[role] = (parts[0], parts[-1])  # (light, dark); a plain oklch() is the same in both
+    return out
+TONE_PAIRS = [("fg", "bg", 7), ("fg-muted", "bg", 4.5), ("border", "bg", 3)]
+for name in ("tone-deep", "tone-pale"):
+    t = tone_roles(name)
+    for mode, mname in ((0, "light"), (1, "dark")):
+        for fg, bg, need in TONE_PAIRS:
+            lows = []
+            for hue in range(0, 360, 15):
+                at = lambda c: tuple(str(hue) if x == "var(--hue)" else x for x in c)
+                lows.append((min(ratio(at(t[fg][mode]), at(t[bg][mode]), m) for m in CVD.values()), hue))
+            low, hue = min(lows)
+            ok = low >= need
+            failed |= not ok
+            print(f"{mname:5} {name + ' ' + fg:22} {need:>4}  lowest {low:.2f} at hue {hue}" + ("" if ok else "  FAIL"))
 sys.exit(failed)

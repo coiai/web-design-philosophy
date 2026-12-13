@@ -279,7 +279,7 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 | `--color-plate` image plate | `oklch(94% 0 0)` | `oklch(20% 0 0)` | — (no text on it) |
 | `--color-surface` card surface | `oklch(96% 0 0)` | `oklch(16% 0 0)` | Body text on it 7:1, secondary 4.5:1 or more |
 
-- The base is achromatic. Only one hue is used, for emphasis (light-dark contrast leads; hue contrast is kept to one point).
+- The base is achromatic. Text and parts use only one hue, for emphasis (light-dark contrast leads; hue contrast is kept to one point). The ground of a viewing-mode section is the exception and may take color (see "A section may change its ground color" below).
 - The accent covers only a small part of the screen (contrast of extension). The smaller the area, the stronger it reads.
 - **The background is pure white in light mode and pure black in dark mode.** Brightness is set by the device and the person using it. A site has no reason to narrow the range of light from the start; it uses the full range it can show. On devices short of light, such as AR glasses, all the more so.
 - On optical see-through AR glasses, black emits no light and appears transparent. A pure black background lets only the content float on such devices.
@@ -290,13 +290,18 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 - Status colors are less saturated than the accent. Only the accent is vivid.
 - The accent is blue. Red overlaps the error hue and would make emphasis read as a warning. In dark mode its lightness drops to 65% so it keeps a chroma of 0.18, more vivid than the status colors (0.14).
 - Status colors have the same lightness, so some people cannot tell them apart. A status is always shown with a symbol (× ! ✓) and words.
-- [View] **A section may change its ground color.** A poster or a cover is not always white paper. Use only two grounds.
+- [View] **A section may change its ground color.** A poster or a cover is not always white paper.
   - `.tone-surface`: the same gray as a card's surface (`--color-surface`).
   - `.tone-invert`: the opposite scheme. In light mode, white text on black; in dark mode, black text on white. The section swaps its color scheme, so every color role swaps with it and the contrast checks still hold.
   - Paint the ground edge to edge. The content stays inside the type area.
-  - No chromatic grounds. They compete with the color roles and become color for personality.
+  - `.tone-deep`: white text on a deep color. Lightness 38%, chroma 0.064. The same in light and dark mode.
+  - `.tone-pale`: dark text on a pale color. In light mode lightness 95%, chroma 0.023; in dark mode it becomes a dark ground, lightness 22%, chroma 0.037.
+  - Set the hue of a color ground per section, as in `style="--hue: 150"`. Without it, the ground takes the accent blue (260).
+  - **Color grounds share lightness and chroma across all hues.** As with the status colors, no hue reads louder than another, and they sit together in harmony. The chroma is the largest at which every hue stays inside the display gamut (sRGB) at that lightness.
+  - A color ground redefines the color roles inside the section (text, secondary text, rules, buttons) to suit the ground. Links and focus take the text color and are marked by the underline and the outline. `check-contrast.py` checks every hue at 15-degree steps.
+  - Use few hues on one page. When in doubt, use only the accent blue.
   - On a gray section, links take the text color instead of the accent blue. Blue on that gray falls below 4.5:1 for some color vision (about 4.2:1). The underline marks the link.
-  - Do not put cards or the striped table on a gray section. Their surface matches the ground and the separation disappears.
+  - Do not put cards or the striped table on a gray or color section. Their surface comes too close to the ground and the separation disappears.
 - No shadows or gradients that exist only as decoration. A shadow is used only to show that something is lifted (a card on hover; `--shadow-raised`).
 
 ### Contrast
