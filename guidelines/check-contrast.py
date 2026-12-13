@@ -20,7 +20,7 @@ PAIRS = [
     ("border", "bg", 3, "input borders, rules"),
     ("focus", "bg", 3, "focus ring"),
     ("fg", "surface", 7, "body text on a card"),
-    ("fg-muted", "surface", 4.5, "secondary text on a card"),
+    ("fg-muted", "surface", 4.5, "secondary text on a card or a surface section"),
 ]
 
 # Machado, Oliveira & Fernandes (2009), severity 1.0, applied to linear sRGB.

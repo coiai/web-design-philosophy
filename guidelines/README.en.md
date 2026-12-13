@@ -290,6 +290,13 @@ Colors are defined by **role**, with a value for light and for dark (`light-dark
 - Status colors are less saturated than the accent. Only the accent is vivid.
 - The accent is blue. Red overlaps the error hue and would make emphasis read as a warning. In dark mode its lightness drops to 65% so it keeps a chroma of 0.18, more vivid than the status colors (0.14).
 - Status colors have the same lightness, so some people cannot tell them apart. A status is always shown with a symbol (× ! ✓) and words.
+- [View] **A section may change its ground color.** A poster or a cover is not always white paper. Use only two grounds.
+  - `.tone-surface`: the same gray as a card's surface (`--color-surface`).
+  - `.tone-invert`: the opposite scheme. In light mode, white text on black; in dark mode, black text on white. The section swaps its color scheme, so every color role swaps with it and the contrast checks still hold.
+  - Paint the ground edge to edge. The content stays inside the type area.
+  - No chromatic grounds. They compete with the color roles and become color for personality.
+  - On a gray section, links take the text color instead of the accent blue. Blue on that gray falls below 4.5:1 for some color vision (about 4.2:1). The underline marks the link.
+  - Do not put cards or the striped table on a gray section. Their surface matches the ground and the separation disappears.
 - No shadows or gradients that exist only as decoration. A shadow is used only to show that something is lifted (a card on hover; `--shadow-raised`).
 
 ### Contrast

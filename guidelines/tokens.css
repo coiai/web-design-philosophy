@@ -180,6 +180,12 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 /* One section per screen, like a slide: each section fills the screen under the header and centers its content.
    Longer sections simply grow. */
 .view > section { box-sizing: border-box; min-block-size: calc(100svh - var(--header-block)); display: grid; align-content: center; padding-block: var(--space-4); }
+.view > [class*="tone-"] { color: var(--color-fg); border-image: conic-gradient(var(--tone)) fill 0 // 0 100vw; }  /* paint the tone edge to edge without leaving the grid */
+.view > .tone-surface { --tone: var(--color-surface) 0 0; }
+.view > .tone-surface a { color: inherit; }  /* the accent on gray falls below 4.5:1 for some color vision; the underline marks the link */
+/* Inverted: the section takes the other color scheme, so every role flips with it */
+.view > .tone-invert { --tone: var(--color-bg) 0 0; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { .view > .tone-invert { color-scheme: light; } }
 .view h1, .view h2 { line-height: var(--leading-display); letter-spacing: 0; }
 .view h1 { font-size: var(--display-lg); }
 .view h2 { font-size: var(--display-sm); margin-block-start: 0; }
