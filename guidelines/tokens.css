@@ -203,13 +203,13 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
   --color-border: light-dark(oklch(60% 0.04 var(--hue)), oklch(55% 0.04 var(--hue)));
 }
 .view h1, .view h2 { line-height: var(--leading-display); letter-spacing: 0; }
-.view h1 { font-size: var(--display-lg); }
+.view h1 { font-size: var(--display-lg); font-feature-settings: "palt"; letter-spacing: -0.02em; }  /* at display size, even kana spacing reads loose; palt closes the gaps after 、。 */
 .view h2 { font-size: var(--display-sm); margin-block-start: 0; }
 /* Few sizes (Vignelli 2010): below the section heading, everything is body size; weight carries the hierarchy */
 .view h3 { font-size: var(--text-base); }
-/* The cover: the first screen, composed freely; by default a large heading near the bottom of the screen */
+/* The cover: the first screen, composed freely; by default a large heading at the optical center, a little above the geometric center */
 /* With the site header above it, the cover fills the rest of the first screen */
-.view > .cover { align-content: end; }
+.view > .cover { align-content: center; padding-block-end: calc(var(--space-4) + 10svh); }
 /* Site header: a plain bar at the very top, logo on the left, links on the right.
    It stays on screen while scrolling; it spans the screen, its content sits in the type area. */
 .view:has(> .site-header) { padding-block-start: 0; }

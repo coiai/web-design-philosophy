@@ -156,7 +156,7 @@ A top page holds very different content in each section. Composed freely section
 
 | Type | Composition | Implementation |
 | --- | --- | --- |
-| Cover | The first screen. Starts from a large heading and one sentence; the composition is free | `.cover` |
+| Cover | The first screen. Starts from a large heading and one sentence; the composition is free. By default it sits at the optical center, a little above the geometric center. The large heading is set tight with `palt` | `.cover` |
 | Image | An image filling the type area or the full viewport | `figure` with a ratio class |
 | Text | A heading on the left half, short paragraphs on the right half; each half is one body column | `.split` |
 | List | Items of one shape in a grid, not enclosed in boxes | `.grid-list` |
