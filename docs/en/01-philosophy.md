@@ -17,7 +17,7 @@ A website has the same two roles. A top page or a service page is a cover or a p
 
 Different roles call for different designs. Apply the rules for reading (a 40-character column, modest differences in size, a side column for notes) to a top page, and it is too quiet to reach anyone. Apply the rules of a poster (large type, bold composition) to an article, and the flow of reading breaks. One set of rules for every page is not consistency; it is mistaking one role for another.
 
-So the design is divided. What differs is the contrast in type size and the composition. The foundation is not divided: color roles, minimum contrast ratios, the spacing unit, corners and motion are the same on both. Because the foundation is shared, the cover and the body read as one book.
+So the design is divided. What differs is the contrast in type size, the composition, and the style of writing. A cover is a slide to be seen, not prose to be read. It does not speak in full polite sentences; like bullet points, it sets down short phrases and plain statements. The foundation is not divided: color roles, minimum contrast ratios, the spacing unit, corners and motion are the same on both. Because the foundation is shared, the cover and the body read as one book.
 
 Leaving room for expression on the cover does not mean abandoning rules. When "undue emphasis is placed on freedom and self expression", the result tends to be a meaningless solution; a problem with defined limits calls up the instinct of play and yields new solutions (Rand 1965). The rules of the cover exist not to bind expression but to make play possible.
 

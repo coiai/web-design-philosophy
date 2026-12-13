@@ -397,6 +397,8 @@ Text is material too. Even in examples, never use placeholder text ("text goes h
 
 - **Say it plainly:** headings are short and state one thing.
 - **Write facts:** prefer numbers and concrete facts to adjectives. Avoid words that make things look bigger than they are ("unrivaled", "revolutionary").
+- **[View] Bullet-point style:** viewing mode is a slide. No full polite sentences; set down short phrases and plain statements, one thing each. (In Japanese: no です／ます; end on a noun or a plain verb.)
+- **[Read] Prose style:** reading mode uses full sentences in one consistent register.
 - **[View] A cover headline is at most two lines:** break at a point of meaning, never in the middle of a phrase.
 - **[Read] Short paragraphs:** one topic per paragraph.
 - **Notation (Japanese):**
