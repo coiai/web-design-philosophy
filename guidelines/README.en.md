@@ -161,7 +161,7 @@ A top page holds very different content in each section. Composed freely section
 | Text | A heading on the left half, short paragraphs on the right half; each half is one body column | `.split` |
 | List | Items of one shape in a grid, not enclosed in boxes | `.grid-list` |
 | Steps | Numbered stages side by side | `ol.steps` |
-| Rows | One item per line (news, case studies): a short label on the left, the title on the right | `ul.rows` |
+| Rows | One item per line (short items such as news, a date and a title): a short label on the left, the title on the right | `ul.rows` |
 | Questions | With a mouse, hovering a question opens its answer; with touch or keyboard, pressing it does | `details` in `.faq` |
 | Facts | Pairs of label and value (company profile and the like). No rules: row backgrounds alternate gray and white. A one-line row is 1.6 lines tall (0.3 of a line above and below; an exception to the spacing steps) | `dl.facts` |
 | Figures | Large numbers with short descriptions | `.figures` |
