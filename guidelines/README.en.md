@@ -18,7 +18,7 @@ Some pages are **read** from top to bottom; others are **looked at** to choose w
 | Composition | A text column and a side column for notes | Full-width sections stacked vertically |
 | Side column | Used (notes, contents, captions) | Not used |
 | Images | Diagrams on plates, with captions | Photographs cropped and shown large |
-| Between sections | `--space-8` | `--space-section` (grows with viewport height) |
+| Between sections | `--space-8` | One section per screen |
 | Implementation | `.page` | `.view` |
 
 - When in doubt, ask: "Is this page read from top to bottom, or looked at to choose where to go next?"
@@ -183,9 +183,9 @@ White space is not what is left over; it is part of the composition. The white a
   | A heading and what follows | `--space-1` | `--space-2` |
   | Paragraphs | `--space-2` | `--space-2` |
   | Text and a figure | `--space-4` | `--space-4` |
-  | Sections | `--space-8` | `--space-section` |
+  | Sections | `--space-8` | One section per screen |
 
-- `--space-section` is `clamp(--space-8, 20vh, --space-8 × 2)`. In viewing mode each section should read as one composition on one screen, so the space between sections grows with the viewport height.
+- [View] **One section per screen.** Like showing slides one at a time, each section takes the full screen height below the header and centers its content vertically. Only the cover sits its content low. A section longer than one screen simply grows. Each section has `--space-4` above and below.
 - **More space before a heading than after it.** A heading belongs to what follows. Equal space on both sides leaves it floating, belonging to neither.
 - [Read] **No symmetry.** The text column sits to the left, and the open space on the right gives the page a direction.
 - **Pause at the start.** A page begins with `--space-8` of space. No rule.

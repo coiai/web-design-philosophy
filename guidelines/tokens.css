@@ -36,7 +36,7 @@
 
   /* Viewing mode: the type area is two text columns wide; sections are a screen-height pause apart */
   --field: calc(var(--measure) * 2 + var(--space-4));
-  --space-section: clamp(var(--space-8), 20vh, calc(var(--space-8) * 2));
+  --header-block: 3.5rem;  /* site header height */
 
   /* Color by role: light-dark(light, dark) */
   --color-bg: light-dark(oklch(100% 0 0), oklch(0% 0 0));
@@ -177,7 +177,9 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 }
 .view > * { grid-column: field; }
 .view > .full { grid-column: full; }
-.view > * + * { margin-block-start: var(--space-section); }
+/* One section per screen, like a slide: each section fills the screen under the header and centers its content.
+   Longer sections simply grow. */
+.view > section { box-sizing: border-box; min-block-size: calc(100svh - var(--header-block)); display: grid; align-content: center; padding-block: var(--space-4); }
 .view h1, .view h2 { line-height: var(--leading-display); letter-spacing: 0; }
 .view h1 { font-size: var(--display-lg); }
 .view h2 { font-size: var(--display-sm); margin-block-start: 0; }
@@ -185,16 +187,15 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .view h3 { font-size: var(--text-base); }
 /* The cover: the first screen, composed freely; by default a large heading near the bottom of the screen */
 /* With the site header above it, the cover fills the rest of the first screen */
-.cover { min-block-size: 60svh; display: grid; align-content: end; }
+.view > .cover { align-content: end; }
 /* Site header: a plain bar at the very top, logo on the left, links on the right.
    It stays on screen while scrolling; it spans the screen, its content sits in the type area. */
 .view:has(> .site-header) { padding-block-start: 0; }
 .view > .site-header { grid-column: full; display: grid; grid-template-columns: subgrid; position: sticky; inset-block-start: 0; z-index: 1; background: var(--color-bg); }
-.site-header nav { grid-column: field; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--space-2); min-block-size: 3.5rem; /* 56px */ }
+.site-header nav { grid-column: field; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--space-2); min-block-size: var(--header-block); /* 56px */ }
 .site-header ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); margin: 0; }
 .site-header a { color: var(--color-fg); text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
-.view > .site-header + .cover { margin-block-start: var(--space-4); }
 .view h2 + *, .view h3 + * { margin-block-start: var(--space-2); }
 .view p { max-inline-size: var(--measure); }
 .view :is(p, dd, summary, .rows a) { text-wrap: pretty; word-break: auto-phrase; }  /* break at phrases, no one-character last line */
@@ -205,7 +206,7 @@ figcaption::before { content: "図" counter(figure) "　"; color: var(--color-fg
 .grid-list img { display: block; inline-size: 100%; block-size: auto; object-fit: cover; }
 .grid-list h3 { margin-block-start: var(--space-2); }
 .grid-list p { margin-block-start: var(--space-1); }
-.grid-list > li { display: grid; }
+.grid-list > li { display: grid; align-content: start; }
 /* Cards sit close: the surface already separates them, so the gap only has to show the edge */
 .grid-list:has(> li > .card) { gap: var(--space-1); }  /* a card fills its cell, so cards in a row share one height */
 .figures { display: grid; gap: var(--space-4) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); margin: 0; }
