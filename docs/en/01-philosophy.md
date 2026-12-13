@@ -68,9 +68,9 @@ A poster or a book cover is not always printed on white paper. The ground color 
 
 The main subject sits not at the geometric center of the screen but where the eye sees the center. To the eye, the center lies slightly above the middle.
 
-## Choose the form of a list by the weight of each item
+## Set each item of a list as one thing
 
-Short notices with only a date and a title are enough as rows. Items that each carry weight, such as results the reader should take in, are set one by one as things (cards). The form follows the weight of what is listed.
+Rows separated by rules put the lines in front of the content. Set each item as a thing (a card), and the items are separated without lines, and what can be pressed is clear. Even short notices with only a date and a title are set this way.
 
 ## Conditions of the web
 
