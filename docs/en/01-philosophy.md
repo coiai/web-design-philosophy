@@ -60,6 +60,18 @@ On the web, the crop of an image changes with the width of the screen, and so do
 
 So the text always sits on a solid color, and images are laid out so they never overlap it. Legibility is guaranteed by structure, not by chance.
 
+## A cover is a sequence of slides
+
+A cover is not one sheet of paper but a sequence of slides turned by scrolling. Each screen shows one thing only. The viewer takes in one thing at a time and moves on with each turn. On a cover, vertical scrolling becomes the act of turning a page.
+
+A poster or a book cover is not always printed on white paper. The ground color is part of the composition. So on a cover, each section may take its own ground. Color is used not to express a personality but to show where one section gives way to the next. Grounds of different colors share their lightness and vividness, so they stay in harmony.
+
+The main subject sits not at the geometric center of the screen but where the eye sees the center. To the eye, the center lies slightly above the middle.
+
+## Choose the form of a list by the weight of each item
+
+Short notices with only a date and a title are enough as rows. Items that each carry weight, such as results the reader should take in, are set one by one as things (cards). The form follows the weight of what is listed.
+
 ## Conditions of the web
 
 - Screen sizes are not equal

@@ -10,6 +10,8 @@
 - Could this be separated with surfaces and space instead of lines?
 - Is the text on a solid color at every screen width?
 - Do the parts on every page take a familiar form?
+- Does each screen of the cover show one thing only?
+- Does the form of the list fit the weight of each item?
 - Does the cover's freedom rest on what the rules hold? (Rand 1965)
 - Is it shouting with size? Does white space create silence? (Vignelli 2010)
 - Would it still work if this were removed? (Rams)

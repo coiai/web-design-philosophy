@@ -8,6 +8,7 @@
 - White space is designed as part of the composition, not left over. In reading, avoid symmetry; let space give the page a direction.
 - Images follow the columns. Images that can be cropped are cropped to the column's shape; only those that cannot be cropped sit on a gray field or in a frame to show the column.
 - Separate with surface color and space, not with rules.
+- Choose the form of a list by the weight of each item: rows for a date and a title, cards for items each meant to be read.
 - Some pages are read from top to bottom (like the body of a book); others are looked at to choose where to go (like a cover or a poster). On one foundation, only the rules of composition differ ([Guidelines §0](../../guidelines/README.en.md#0-two-modes)).
 
 ## Legibility
@@ -44,6 +45,8 @@ Principles for pages that act as a book's cover or a poster, such as top pages a
 - **Strength through contrast of scale.** "Difference of scale within the same page can give a very strong impact" (Vignelli 2010, "Visual Power"). Set a very large headline against much smaller body text, "with proper white space in between" (Vignelli 2010, "Contrasting Type Sizes").
 - **Do not shout with size.** Vignelli calls raising the size and weight of type to make a message louder "intellectual vulgarity". "In a world where everybody screams, silence is noticeable. White space provides the silence" (Vignelli 2010, "Contrasting Type Sizes"). Keep the number of sizes small, and use a large headline together with white space.
 - **Choose the scale.** "Scale is the most appropriate size of an object in its natural context", and it can be "purposely out of scale" for a particular expression (Vignelli 2010, "Scale"). The size of a cover headline is chosen within its context, the screen.
+- **One thing per screen.** Compose a cover as a sequence of slides, with each section taking one screen. Place the main subject slightly above the middle, where the eye sees the center.
+- **The ground is part of the composition.** Each section may take its own ground. Color grounds share lightness and vividness and hold the minimum contrast ratios at every hue. Color shows where sections change, not a personality.
 
 ## Attitude
 
